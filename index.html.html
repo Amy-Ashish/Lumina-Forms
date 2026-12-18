@@ -1,0 +1,2720 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="pearl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Lumina Forms — Sculptural 3D Exhibition | Amy Ashish</title>
+  <style>
+    /* =====================================================================
+       1. DESIGN TOKENS — 7 EXHIBITION THEMES (5 LIGHT + 2 DARK)
+       ===================================================================== */
+    :root,
+    [data-theme="pearl"] {
+      --bg-base: #f7f5f0;
+      --bg-alt: #ece7dd;
+      --glass-bg: rgba(255, 255, 255, 0.78);
+      --glass-strong: rgba(255, 255, 255, 0.92);
+      --surface-soft: rgba(30, 36, 51, 0.05);
+      --surface-hover: rgba(30, 36, 51, 0.10);
+      --ink: #1e2433;
+      --ink-muted: #586174;
+      --border: rgba(30, 36, 51, 0.13);
+      --accent: #5b5bd6;
+      --accent-soft: rgba(91, 91, 214, 0.14);
+      --accent-ink: #ffffff;
+      --shadow: 0 14px 36px rgba(30, 36, 51, 0.10);
+      --vignette: radial-gradient(circle at 46% 46%, rgba(247,245,240,0.0) 28%, rgba(236,231,221,0.34) 80%, rgba(220,213,200,0.58) 100%);
+      --floor-line: rgba(91, 91, 214, 0.28);
+      --topo-line: rgba(20, 26, 40, 0.42);
+      --bg-opacity: 0.88;
+      --bg-blur: 1.5px;
+      --font-serif: 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
+    }
+
+    [data-theme="rose"] {
+      --bg-base: #fdf2f4;
+      --bg-alt: #f7dfe5;
+      --glass-bg: rgba(255, 250, 252, 0.80);
+      --glass-strong: rgba(255, 250, 252, 0.93);
+      --surface-soft: rgba(51, 28, 40, 0.05);
+      --surface-hover: rgba(51, 28, 40, 0.10);
+      --ink: #331c28;
+      --ink-muted: #725060;
+      --border: rgba(51, 28, 40, 0.13);
+      --accent: #d64579;
+      --accent-soft: rgba(214, 69, 121, 0.14);
+      --accent-ink: #ffffff;
+      --shadow: 0 14px 36px rgba(96, 36, 62, 0.11);
+      --vignette: radial-gradient(circle at 46% 46%, rgba(253,242,244,0.0) 28%, rgba(247,223,229,0.34) 80%, rgba(235,204,214,0.56) 100%);
+      --floor-line: rgba(214, 69, 121, 0.28);
+      --topo-line: rgba(51, 28, 40, 0.38);
+    }
+
+    [data-theme="mint"] {
+      --bg-base: #effaf6;
+      --bg-alt: #d8f0e7;
+      --glass-bg: rgba(246, 253, 250, 0.80);
+      --glass-strong: rgba(246, 253, 250, 0.93);
+      --surface-soft: rgba(18, 48, 41, 0.05);
+      --surface-hover: rgba(18, 48, 41, 0.10);
+      --ink: #123029;
+      --ink-muted: #42695f;
+      --border: rgba(18, 48, 41, 0.13);
+      --accent: #0f9b78;
+      --accent-soft: rgba(15, 155, 120, 0.14);
+      --accent-ink: #ffffff;
+      --shadow: 0 14px 36px rgba(18, 68, 56, 0.10);
+      --vignette: radial-gradient(circle at 46% 46%, rgba(239,250,246,0.0) 28%, rgba(216,240,231,0.34) 80%, rgba(194,228,215,0.56) 100%);
+      --floor-line: rgba(15, 155, 120, 0.28);
+      --topo-line: rgba(18, 48, 41, 0.38);
+    }
+
+    [data-theme="sky"] {
+      --bg-base: #eff5fc;
+      --bg-alt: #dae7f7;
+      --glass-bg: rgba(248, 251, 255, 0.80);
+      --glass-strong: rgba(248, 251, 255, 0.93);
+      --surface-soft: rgba(20, 38, 64, 0.05);
+      --surface-hover: rgba(20, 38, 64, 0.10);
+      --ink: #142640;
+      --ink-muted: #4a6282;
+      --border: rgba(20, 38, 64, 0.13);
+      --accent: #2563eb;
+      --accent-soft: rgba(37, 99, 235, 0.14);
+      --accent-ink: #ffffff;
+      --shadow: 0 14px 36px rgba(20, 48, 92, 0.11);
+      --vignette: radial-gradient(circle at 46% 46%, rgba(239,245,252,0.0) 28%, rgba(218,231,247,0.34) 80%, rgba(194,214,240,0.56) 100%);
+      --floor-line: rgba(37, 99, 235, 0.28);
+      --topo-line: rgba(20, 38, 64, 0.38);
+    }
+
+    [data-theme="peach"] {
+      --bg-base: #fff5ec;
+      --bg-alt: #fae2cf;
+      --glass-bg: rgba(255, 250, 245, 0.82);
+      --glass-strong: rgba(255, 250, 245, 0.94);
+      --surface-soft: rgba(56, 32, 21, 0.05);
+      --surface-hover: rgba(56, 32, 21, 0.10);
+      --ink: #382015;
+      --ink-muted: #785443;
+      --border: rgba(56, 32, 21, 0.13);
+      --accent: #e86c3a;
+      --accent-soft: rgba(232, 108, 58, 0.15);
+      --accent-ink: #ffffff;
+      --shadow: 0 14px 36px rgba(108, 52, 26, 0.11);
+      --vignette: radial-gradient(circle at 46% 46%, rgba(255,245,236,0.0) 28%, rgba(250,226,207,0.34) 80%, rgba(238,205,180,0.58) 100%);
+      --floor-line: rgba(232, 108, 58, 0.28);
+      --topo-line: rgba(56, 32, 21, 0.38);
+    }
+
+    [data-theme="obsidian"] {
+      --bg-base: #0a0d14;
+      --bg-alt: #141a28;
+      --glass-bg: rgba(14, 18, 28, 0.74);
+      --glass-strong: rgba(12, 16, 26, 0.90);
+      --surface-soft: rgba(255, 255, 255, 0.06);
+      --surface-hover: rgba(255, 255, 255, 0.12);
+      --ink: #f3f0ea;
+      --ink-muted: #a6abb8;
+      --border: rgba(255, 255, 255, 0.13);
+      --accent: #e2b96f;
+      --accent-soft: rgba(226, 185, 111, 0.18);
+      --accent-ink: #141008;
+      --shadow: 0 18px 46px rgba(0, 0, 0, 0.50);
+      --vignette: radial-gradient(circle at 46% 46%, rgba(10,13,20,0.0) 24%, rgba(8,10,16,0.44) 78%, rgba(4,6,10,0.78) 100%);
+      --floor-line: rgba(226, 185, 111, 0.32);
+      --topo-line: rgba(255, 255, 255, 0.45);
+    }
+
+    [data-theme="botanical"] {
+      --bg-base: #081512;
+      --bg-alt: #0f2822;
+      --glass-bg: rgba(10, 26, 22, 0.76);
+      --glass-strong: rgba(8, 22, 18, 0.91);
+      --surface-soft: rgba(74, 214, 168, 0.07);
+      --surface-hover: rgba(74, 214, 168, 0.14);
+      --ink: #eef5ef;
+      --ink-muted: #94b8ab;
+      --border: rgba(74, 214, 168, 0.18);
+      --accent: #4ad6a8;
+      --accent-soft: rgba(74, 214, 168, 0.18);
+      --accent-ink: #041510;
+      --shadow: 0 18px 46px rgba(0, 12, 9, 0.52);
+      --vignette: radial-gradient(circle at 46% 46%, rgba(8,21,18,0.0) 24%, rgba(5,16,13,0.46) 78%, rgba(2,10,8,0.80) 100%);
+      --floor-line: rgba(74, 214, 168, 0.32);
+      --topo-line: rgba(238, 245, 239, 0.45);
+    }
+
+    /* =====================================================================
+       2. RESET & BASE
+       ===================================================================== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg-base);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.4s ease, color 0.35s ease;
+    }
+    button, input, select { font-family: inherit; color: inherit; }
+
+    /* =====================================================================
+       3. FULL-SCREEN PAINTERLY BACKDROP + PARTICLES
+       ===================================================================== */
+    .backdrop-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+      background: var(--bg-base);
+    }
+    .backdrop-parallax {
+      position: absolute;
+      inset: -24px;
+      will-change: transform;
+    }
+    .backdrop-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      filter: blur(var(--bg-blur));
+      transition: opacity 0.65s ease, filter 0.25s ease;
+    }
+    .backdrop-img.active { opacity: var(--bg-opacity); }
+    .backdrop-vignette {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: var(--vignette);
+      transition: background 0.4s ease;
+    }
+    #particle-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+    #particle-canvas.hidden { opacity: 0; }
+
+    /* =====================================================================
+       4. SHARED GLASS & BUTTONS
+       ===================================================================== */
+    .glass {
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      transition: background-color 0.35s ease, border-color 0.35s ease;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      height: 30px;
+      padding: 0 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--ink);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.18s ease;
+    }
+    .btn:hover { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+    .btn.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+    .btn-icon { width: 30px; padding: 0; font-size: 0.85rem; }
+
+    /* =====================================================================
+       5. TOP HEADER BAR
+       ===================================================================== */
+    .top-bar {
+      position: fixed;
+      top: 12px;
+      left: 16px;
+      right: 16px;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      pointer-events: none;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+    .top-bar > * { pointer-events: auto; }
+
+    .brand-pill {
+      display: flex;
+      align-items: baseline;
+      gap: 9px;
+      padding: 7px 15px;
+      border-radius: 999px;
+    }
+    .brand-name {
+      font-family: var(--font-serif);
+      font-size: 1.18rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--ink);
+      line-height: 1;
+    }
+    .brand-sub {
+      font-size: 0.65rem;
+      font-weight: 500;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 8px;
+      border-radius: 999px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    .theme-strip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding-right: 8px;
+      border-right: 1px solid var(--border);
+    }
+    .theme-dot {
+      width: 19px;
+      height: 19px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border);
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .theme-dot:hover { transform: scale(1.16); }
+    .theme-dot.active {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent-soft);
+      transform: scale(1.14);
+    }
+    .theme-sep {
+      width: 1px;
+      height: 14px;
+      background: var(--border);
+      margin: 0 2px;
+    }
+    .theme-active-name {
+      font-size: 0.66rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-left: 3px;
+      min-width: 72px;
+    }
+
+    /* =====================================================================
+       6. MAIN 3D VIEWPORT & OVERLAYS
+       ===================================================================== */
+    #stage-single {
+      position: fixed;
+      inset: 0;
+      z-index: 3;
+    }
+    #main-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+      touch-action: none;
+    }
+    #main-canvas:active { cursor: grabbing; }
+
+    .hero-badge {
+      position: fixed;
+      top: 66px;
+      left: 16px;
+      z-index: 20;
+      max-width: 340px;
+      padding: 12px 16px;
+      border-radius: 16px;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    .hero-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 3px;
+    }
+    .hero-idx {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+    }
+    .hero-cat {
+      font-size: 0.62rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--ink-muted);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 1px 8px;
+    }
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      font-weight: 600;
+      line-height: 1.1;
+      color: var(--ink);
+    }
+    .hero-sub {
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      margin-top: 3px;
+      line-height: 1.3;
+    }
+
+    .stage-pill-bar {
+      position: fixed;
+      bottom: 106px;
+      left: 16px;
+      z-index: 25;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 8px;
+      border-radius: 999px;
+      flex-wrap: wrap;
+      max-width: calc(100vw - 400px);
+      transition: opacity 0.3s ease;
+    }
+    .hint-pill {
+      position: fixed;
+      bottom: 148px;
+      left: 20px;
+      z-index: 15;
+      font-size: 0.65rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--glass-bg);
+      border: 1px solid var(--border);
+      pointer-events: none;
+      opacity: 0.85;
+      transition: opacity 0.3s ease;
+    }
+
+    /* =====================================================================
+       7. RIGHT FROSTED GLASS PLAQUE PANEL
+       ===================================================================== */
+    .plaque-wrap {
+      position: fixed;
+      top: 66px;
+      right: 16px;
+      bottom: 106px;
+      z-index: 32;
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+      pointer-events: none;
+      transition: opacity 0.3s ease, transform 0.32s ease;
+    }
+    .plaque-wrap.collapsed .plaque-card {
+      transform: translateX(calc(100% + 24px));
+      opacity: 0;
+      pointer-events: none;
+    }
+    .plaque-toggle {
+      pointer-events: auto;
+      margin-top: 12px;
+      width: 28px;
+      height: 46px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      color: var(--accent);
+      font-size: 1rem;
+      font-weight: 700;
+    }
+    .plaque-card {
+      pointer-events: auto;
+      width: 346px;
+      max-height: 100%;
+      border-radius: 18px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 12px;
+      gap: 2px;
+    }
+    .tab-btn {
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      padding: 7px 2px;
+      font-size: 0.67rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .tab-btn:hover { color: var(--ink); }
+    .tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+    .plaque-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding-right: 4px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border) transparent;
+    }
+    .plaque-scroll::-webkit-scrollbar { width: 4px; }
+    .plaque-scroll::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; animation: fadeIn 0.2s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
+
+    .sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 13px 0 7px;
+    }
+    .sec-head:first-child { margin-top: 0; }
+    .mini-reset {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-size: 0.6rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      cursor: pointer;
+      text-transform: none;
+      letter-spacing: 0;
+    }
+    .mini-reset:hover { color: var(--accent); border-color: var(--accent); }
+
+    .slider-row { margin-bottom: 10px; }
+    .slider-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.74rem;
+      font-weight: 500;
+      margin-bottom: 4px;
+      color: var(--ink);
+    }
+    .slider-val {
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    input[type="range"] {
+      width: 100%;
+      height: 5px;
+      -webkit-appearance: none;
+      appearance: none;
+      border-radius: 999px;
+      background: var(--border);
+      outline: none;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid var(--bg-base);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+      cursor: pointer;
+    }
+
+    .pal-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+    .pal-chip {
+      height: 26px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .pal-chip:hover { transform: scale(1.06); }
+    .pal-chip.active { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+
+    .seg-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      padding: 3px;
+      border-radius: 10px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+    }
+    .seg-3 { grid-template-columns: repeat(3, 1fr); }
+    .seg-btn {
+      border: none;
+      background: transparent;
+      padding: 6px 2px;
+      border-radius: 7px;
+      font-size: 0.64rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .seg-btn:hover { color: var(--ink); }
+    .seg-btn.active { background: var(--accent); color: var(--accent-ink); }
+
+    .toggle-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    /* Story & Apps */
+    .story-text {
+      font-family: var(--font-serif);
+      font-size: 0.96rem;
+      line-height: 1.5;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+    .app-card {
+      display: flex;
+      gap: 9px;
+      align-items: flex-start;
+      padding: 8px 10px;
+      border-radius: 11px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      margin-bottom: 7px;
+    }
+    .app-icon { font-size: 1rem; line-height: 1.2; flex-shrink: 0; }
+    .app-title { font-size: 0.75rem; font-weight: 700; color: var(--ink); }
+    .app-desc { font-size: 0.7rem; color: var(--ink-muted); line-height: 1.3; margin-top: 1px; }
+
+    /* Formula Tab (pure HTML/Unicode math) */
+    .formula-box {
+      padding: 14px 12px;
+      border-radius: 12px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      font-family: var(--font-serif);
+      font-size: 1.08rem;
+      line-height: 1.65;
+      text-align: center;
+      color: var(--ink);
+      overflow-x: auto;
+      margin-bottom: 10px;
+    }
+    .math-var { font-style: italic; font-weight: 500; }
+    .math-frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 2px;
+      font-size: 0.88em;
+      line-height: 1.05;
+    }
+    .math-frac > span:first-child { border-bottom: 1px solid currentColor; padding: 0 3px 1px; }
+    .math-frac > span:last-child { padding: 1px 3px 0; }
+    .badge-domain {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .glossary-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.73rem;
+      padding: 5px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .g-sym { font-family: var(--font-mono); font-weight: 700; color: var(--accent); flex-shrink: 0; }
+    .g-desc { color: var(--ink-muted); text-align: right; }
+    .insight-box {
+      margin-top: 10px;
+      padding: 9px 11px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      font-size: 0.73rem;
+      line-height: 1.4;
+      color: var(--ink);
+    }
+
+    /* Studio Theme Cards */
+    .theme-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+    .theme-card {
+      padding: 7px 8px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.16s ease;
+    }
+    .theme-card:hover { border-color: var(--accent); }
+    .theme-card.active { border-color: var(--accent); background: var(--accent-soft); }
+    .theme-card-bar { height: 7px; border-radius: 999px; margin-bottom: 5px; }
+    .theme-card-name { font-size: 0.69rem; font-weight: 600; color: var(--ink); }
+    .theme-card-mode { font-size: 0.58rem; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+
+    /* =====================================================================
+       8. BOTTOM FILMSTRIP RAIL (LIVE MINI 3D CANVAS PREVIEWS!)
+       ===================================================================== */
+    .filmstrip-dock {
+      position: fixed;
+      bottom: 12px;
+      left: 16px;
+      right: 16px;
+      z-index: 30;
+      border-radius: 16px;
+      padding: 6px 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+    .filmstrip {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      flex: 1;
+    }
+    .filmstrip::-webkit-scrollbar { display: none; }
+    .thumb {
+      position: relative;
+      flex: 0 0 116px;
+      height: 70px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1.5px solid var(--border);
+      cursor: pointer;
+      background: var(--bg-alt);
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+    .thumb:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .thumb.active { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+    .thumb-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.92;
+    }
+    .thumb-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .thumb-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0,0,0,0.0) 40%, rgba(0,0,0,0.68) 100%);
+      pointer-events: none;
+    }
+    .thumb-label {
+      position: absolute;
+      left: 6px;
+      right: 6px;
+      bottom: 4px;
+      line-height: 1.05;
+      pointer-events: none;
+    }
+    .thumb-num { font-family: var(--font-mono); font-size: 0.56rem; color: #ffffff; opacity: 0.88; }
+    .thumb-name {
+      font-family: var(--font-serif);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* =====================================================================
+       9. DIPTYCH COMPARISON MODE
+       ===================================================================== */
+    #stage-diptych {
+      position: fixed;
+      inset: 0;
+      z-index: 28;
+      display: none;
+      grid-template-columns: 1fr 1fr;
+      background: var(--bg-base);
+    }
+    #stage-diptych.active { display: grid; }
+    .dip-pane {
+      position: relative;
+      height: 100%;
+      overflow: hidden;
+      border-right: 1px solid var(--border);
+    }
+    .dip-pane:last-child { border-right: none; }
+    .dip-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: var(--bg-opacity);
+      filter: blur(var(--bg-blur));
+      pointer-events: none;
+    }
+    .dip-canvas {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: grab;
+      touch-action: none;
+    }
+    .dip-hud-top {
+      position: absolute;
+      top: 64px;
+      left: 14px;
+      right: 14px;
+      z-index: 10;
+      display: flex;
+      justify-content: center;
+      pointer-events: none;
+    }
+    .dip-picker {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+    .dip-select {
+      background: transparent;
+      border: none;
+      outline: none;
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .dip-select option { background: var(--bg-base); color: var(--ink); }
+    .dip-sliders {
+      position: absolute;
+      bottom: 18px;
+      left: 14px;
+      right: 14px;
+      z-index: 10;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 14px;
+    }
+    .dip-sync-pill {
+      position: fixed;
+      top: 64px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 35;
+      display: none;
+      gap: 6px;
+      padding: 5px 8px;
+      border-radius: 999px;
+    }
+    #stage-diptych.active ~ .dip-sync-pill { display: flex; }
+
+    /* =====================================================================
+       10. GALLERY CONTACT SHEET MODAL
+       ===================================================================== */
+    .gallery-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: var(--glass-strong);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      display: none;
+      flex-direction: column;
+      padding: 24px 28px 34px;
+      overflow-y: auto;
+    }
+    .gallery-overlay.open { display: flex; animation: fadeIn 0.22s ease; }
+    .gallery-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .gallery-title {
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .gallery-title em { color: var(--accent); font-style: italic; }
+    .cat-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
+    .cat-chip {
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      cursor: pointer;
+    }
+    .cat-chip:hover { border-color: var(--accent); color: var(--ink); }
+    .cat-chip.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(238px, 1fr));
+      gap: 14px;
+    }
+    .contact-card {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1.5px solid var(--border);
+      aspect-ratio: 16 / 10;
+      cursor: pointer;
+      background: var(--bg-alt);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .contact-card:hover { transform: translateY(-3px); border-color: var(--accent); }
+    .contact-card img,
+    .contact-card canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .contact-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0,0,0,0.0) 32%, rgba(0,0,0,0.78) 100%);
+    }
+    .contact-meta { position: absolute; left: 12px; right: 12px; bottom: 10px; pointer-events: none; }
+    .contact-title { font-family: var(--font-serif); font-size: 1.18rem; font-weight: 600; color: #ffffff; line-height: 1.1; }
+    .contact-sub { font-size: 0.68rem; color: rgba(255,255,255,0.84); margin-top: 2px; }
+
+    /* =====================================================================
+       11. ZEN MODE, TOUR BAR & TOAST
+       ===================================================================== */
+    #tour-progress {
+      position: fixed;
+      left: 0;
+      bottom: 0;
+      height: 3px;
+      width: 0%;
+      z-index: 70;
+      background: var(--accent);
+      pointer-events: none;
+    }
+    body.zen .top-bar,
+    body.zen .hero-badge,
+    body.zen .stage-pill-bar,
+    body.zen .hint-pill,
+    body.zen .plaque-wrap,
+    body.zen .filmstrip-dock {
+      opacity: 0;
+      pointer-events: none;
+    }
+    #zen-exit {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 65;
+      display: none;
+    }
+    body.zen #zen-exit { display: inline-flex; }
+
+    .toast {
+      position: fixed;
+      top: 62px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-6px);
+      z-index: 95;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--glass-strong);
+      border: 1px solid var(--accent);
+      color: var(--ink);
+      font-size: 0.72rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      box-shadow: var(--shadow);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* =====================================================================
+       12. RESPONSIVE
+       ===================================================================== */
+    @media (max-width: 960px) {
+      .brand-sub, .theme-active-name { display: none; }
+      .hero-badge { top: 62px; left: 12px; max-width: 240px; padding: 8px 12px; }
+      .hero-title { font-size: 1.25rem; }
+      .hint-pill { display: none; }
+      .stage-pill-bar { max-width: calc(100vw - 24px); left: 12px; bottom: 96px; }
+      .plaque-wrap {
+        top: auto;
+        left: 12px;
+        right: 12px;
+        bottom: 142px;
+        height: 40vh;
+        flex-direction: column-reverse;
+        align-items: flex-end;
+      }
+      .plaque-card { width: 100%; max-height: 100%; }
+      .plaque-wrap.collapsed .plaque-card { transform: translateY(calc(100% + 160px)); }
+      .plaque-toggle { width: 38px; height: 32px; margin-top: 0; }
+      .filmstrip-dock { left: 10px; right: 10px; bottom: 10px; }
+      .thumb { flex: 0 0 98px; height: 60px; }
+      #stage-diptych { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; }
+      .dip-sliders { grid-template-columns: 1fr; bottom: 10px; padding: 6px 10px; gap: 4px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Full-Screen Crossfading Painterly Backdrop -->
+  <div class="backdrop-layer">
+    <div class="backdrop-parallax" id="backdrop-parallax">
+      <img id="bg-a" class="backdrop-img active" alt="" />
+      <img id="bg-b" class="backdrop-img" alt="" />
+    </div>
+  </div>
+  <div class="backdrop-vignette"></div>
+
+  <!-- Ambient Drifting Particles -->
+  <canvas id="particle-canvas"></canvas>
+
+  <!-- Main 3D Stage -->
+  <div id="stage-single">
+    <canvas id="main-canvas"></canvas>
+  </div>
+
+  <!-- Top-Left Hero Badge -->
+  <div class="glass hero-badge" id="hero-badge">
+    <div class="hero-meta">
+      <span class="hero-idx" id="hero-idx">01 / 14</span>
+      <span class="hero-cat" id="hero-cat">Cosmic</span>
+    </div>
+    <div class="hero-title" id="hero-title">Aurora Ring</div>
+    <div class="hero-sub" id="hero-sub">Polar ring density sculpted by azimuthal ripples.</div>
+  </div>
+
+  <!-- Interaction Hint Pill -->
+  <div class="hint-pill">Drag to rotate · Scroll to zoom</div>
+
+  <!-- Floating Bottom Stage Control Bar -->
+  <div class="glass stage-pill-bar">
+    <button class="btn btn-icon" id="st-prev" title="Previous (←)">‹</button>
+    <button class="btn" id="st-tour" title="Auto-Tour (Space)">▶ Tour</button>
+    <button class="btn btn-icon" id="st-next" title="Next (→)">›</button>
+    <button class="btn active" id="st-orbit" title="Toggle Auto-Orbit">⟳ Orbit</button>
+    <button class="btn" id="st-pulse" title="Breathing Pulse Animation">〰 Pulse</button>
+    <button class="btn" id="st-reset" title="Reset Camera (R)">↺ Reset</button>
+    <button class="btn" id="st-surprise" title="Random Sculpture, Palette & View">✦ Surprise</button>
+    <button class="btn btn-icon" id="st-zoom-out" title="Zoom Out">−</button>
+    <button class="btn btn-icon" id="st-zoom-in" title="Zoom In">+</button>
+  </div>
+
+  <!-- Top Exhibition Bar -->
+  <header class="top-bar">
+    <div class="glass brand-pill">
+      <span class="brand-name">Lumina Forms</span>
+      <span class="brand-sub">curated by Amy Ashish</span>
+    </div>
+
+    <div class="glass header-controls">
+      <div class="theme-strip" id="theme-strip"></div>
+      <button class="btn" id="btn-gallery" title="Gallery Contact Sheet (G)">⊞ Gallery</button>
+      <button class="btn" id="btn-diptych" title="Split Diptych View (D)">◫ Diptych</button>
+      <button class="btn" id="btn-zen" title="Zen Mode (Z)">◯ Zen</button>
+      <button class="btn" id="btn-png" title="Export 1600×1000 PNG">↓ PNG</button>
+    </div>
+  </header>
+
+  <!-- Right Floating Frosted Glass Plaque Panel -->
+  <aside class="plaque-wrap" id="plaque-wrap">
+    <button class="glass plaque-toggle" id="plaque-toggle" title="Toggle Panel">›</button>
+    <div class="glass plaque-card">
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="sculpt">Sculpt</button>
+        <button class="tab-btn" data-tab="story">Story &amp; Apps</button>
+        <button class="tab-btn" data-tab="formula">Formula</button>
+        <button class="tab-btn" data-tab="studio">Studio</button>
+      </div>
+
+      <div class="plaque-scroll">
+        <!-- Tab 1: Sculpt (DEFAULT OPEN) -->
+        <div class="tab-pane active" id="tab-sculpt">
+          <div class="sec-head">
+            <span>Live Parameters</span>
+            <button class="mini-reset" id="btn-reset-params">Reset Params</button>
+          </div>
+          <div id="morph-sliders"></div>
+
+          <div class="sec-head"><span>Finish Palette</span></div>
+          <div class="pal-grid" id="pal-grid"></div>
+
+          <div class="sec-head"><span>Surface Material</span></div>
+          <div class="seg-grid" id="mat-seg">
+            <button class="seg-btn active" data-mat="velvet">Velvet</button>
+            <button class="seg-btn" data-mat="glass">Glass</button>
+            <button class="seg-btn" data-mat="wireframe">Wire</button>
+            <button class="seg-btn" data-mat="topo">Topo</button>
+          </div>
+
+          <div class="sec-head"><span>Lighting Preset</span></div>
+          <div class="seg-grid" id="lit-seg">
+            <button class="seg-btn active" data-lit="gallery">Gallery</button>
+            <button class="seg-btn" data-lit="rim">Rim</button>
+            <button class="seg-btn" data-lit="chrome">Chrome</button>
+            <button class="seg-btn" data-lit="plaster">Plaster</button>
+          </div>
+
+          <div class="toggle-row">
+            <button class="btn" id="tgl-floor">Contour Floor</button>
+            <button class="btn active" id="tgl-spin-thumb">Spin Active Preview</button>
+          </div>
+        </div>
+
+        <!-- Tab 2: Story & Applications -->
+        <div class="tab-pane" id="tab-story">
+          <div class="sec-head"><span>Curatorial Note</span></div>
+          <p class="story-text" id="story-text"></p>
+          <div class="sec-head"><span>Real-World Applications</span></div>
+          <div id="app-list"></div>
+        </div>
+
+        <!-- Tab 3: Formula (100% inline HTML/Unicode) -->
+        <div class="tab-pane" id="tab-formula">
+          <div class="badge-domain" id="formula-domain">Cartesian · z = f(x, y)</div>
+          <div class="formula-box" id="formula-box"></div>
+          <div class="sec-head"><span>Parameter Glossary</span></div>
+          <div id="formula-glossary"></div>
+          <div class="insight-box" id="formula-insight"></div>
+        </div>
+
+        <!-- Tab 4: Studio -->
+        <div class="tab-pane" id="tab-studio">
+          <div class="sec-head"><span>Exhibition Color Theme (T)</span></div>
+          <div class="theme-grid" id="theme-grid"></div>
+
+          <div class="sec-head"><span>Backdrop Atmosphere</span></div>
+          <div class="slider-row">
+            <div class="slider-top"><span>Backdrop Vividness</span><span class="slider-val" id="val-vivid">88%</span></div>
+            <input type="range" id="sl-vivid" min="0.15" max="1" step="0.02" value="0.88" />
+          </div>
+          <div class="slider-row">
+            <div class="slider-top"><span>Backdrop Soft Blur</span><span class="slider-val" id="val-blur">1.5px</span></div>
+            <input type="range" id="sl-blur" min="0" max="10" step="0.5" value="1.5" />
+          </div>
+
+          <div class="sec-head"><span>Mesh Quality</span></div>
+          <div class="seg-grid seg-3" id="qual-seg">
+            <button class="seg-btn" data-res="28">Fast 28²</button>
+            <button class="seg-btn active" data-res="38">Smooth 38²</button>
+            <button class="seg-btn" data-res="48">Ultra 48²</button>
+          </div>
+
+          <div class="sec-head"><span>Auto-Tour Speed</span></div>
+          <div class="slider-row">
+            <div class="slider-top"><span>Seconds per Sculpture</span><span class="slider-val" id="val-tour">6.0s</span></div>
+            <input type="range" id="sl-tour" min="3" max="14" step="0.5" value="6" />
+          </div>
+
+          <div class="toggle-row">
+            <button class="btn active" id="tgl-particles">Drifting Particles</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Bottom Horizontal Filmstrip Rail -->
+  <nav class="glass filmstrip-dock" aria-label="Sculpture previews">
+    <button class="btn btn-icon" id="fs-prev" title="Previous (←)">‹</button>
+    <div class="filmstrip" id="filmstrip"></div>
+    <button class="btn btn-icon" id="fs-next" title="Next (→)">›</button>
+  </nav>
+
+  <!-- Diptych Side-by-Side Stage -->
+  <div id="stage-diptych">
+    <div class="dip-pane">
+      <img id="dip-bg-a" class="dip-bg" alt="" />
+      <div class="dip-hud-top">
+        <div class="glass dip-picker">
+          <select id="dip-sel-a" class="dip-select" aria-label="Left sculpture"></select>
+        </div>
+      </div>
+      <canvas id="dip-canvas-a" class="dip-canvas"></canvas>
+      <div class="glass dip-sliders" id="dip-sliders-a"></div>
+    </div>
+    <div class="dip-pane">
+      <img id="dip-bg-b" class="dip-bg" alt="" />
+      <div class="dip-hud-top">
+        <div class="glass dip-picker">
+          <select id="dip-sel-b" class="dip-select" aria-label="Right sculpture"></select>
+        </div>
+      </div>
+      <canvas id="dip-canvas-b" class="dip-canvas"></canvas>
+      <div class="glass dip-sliders" id="dip-sliders-b"></div>
+    </div>
+  </div>
+  <div class="glass dip-sync-pill">
+    <button class="btn active" id="dip-sync">⇄ Sync Camera</button>
+    <button class="btn" id="dip-close">✕ Exit</button>
+  </div>
+
+  <!-- Gallery Contact Sheet Modal -->
+  <div class="gallery-overlay" id="gallery-overlay">
+    <div class="gallery-head">
+      <div>
+        <div style="font-family:var(--font-mono);font-size:0.68rem;color:var(--accent);letter-spacing:0.12em;text-transform:uppercase;">Lumina Forms · Curated by Amy Ashish</div>
+        <h2 class="gallery-title">Exhibition <em>Index</em></h2>
+      </div>
+      <button class="btn" id="btn-close-gallery">✕ Close</button>
+    </div>
+    <div class="cat-chips" id="cat-chips">
+      <button class="cat-chip active" data-cat="all">All (14)</button>
+      <button class="cat-chip" data-cat="Cosmic">Cosmic</button>
+      <button class="cat-chip" data-cat="Organic">Organic</button>
+      <button class="cat-chip" data-cat="Wave">Wave</button>
+      <button class="cat-chip" data-cat="Terrain">Terrain</button>
+      <button class="cat-chip" data-cat="Architecture">Architecture</button>
+      <button class="cat-chip" data-cat="Parametric">Parametric</button>
+    </div>
+    <div class="contact-grid" id="contact-grid"></div>
+  </div>
+
+  <!-- Zen Exit, Tour Progress & Toast -->
+  <button class="btn glass" id="zen-exit">Exit Zen (Z)</button>
+  <div id="tour-progress"></div>
+  <div class="toast" id="toast"></div>
+
+  <script>
+  (function () {
+    'use strict';
+
+    /* =====================================================================
+       1. 7 FULL-APP THEMES (5 LIGHT + 2 DARK) & 8 FINISH PALETTES
+       ===================================================================== */
+    const THEME_ORDER = ['pearl', 'rose', 'mint', 'sky', 'peach', 'obsidian', 'botanical'];
+
+    const THEMES = {
+      pearl: {
+        id: 'pearl', name: 'Pearl Light', mode: 'Light', isLight: true, defaultPalette: 'pastel',
+        swatch: 'linear-gradient(135deg, #f7f5f0 0%, #dcd6ea 58%, #5b5bd6 100%)',
+        accent: '#5b5bd6', floorLine: 'rgba(91, 91, 214, 0.28)', topoLine: 'rgba(20, 26, 40, 0.42)',
+        particleRGB: '110, 108, 210', bgBase: '#f7f5f0',
+        washes: ['#ebe5f8', '#f9e6ee', '#dff2f5']
+      },
+      rose: {
+        id: 'rose', name: 'Rose Quartz', mode: 'Light', isLight: true, defaultPalette: 'velvet',
+        swatch: 'linear-gradient(135deg, #fdf2f4 0%, #f5cbd8 58%, #d64579 100%)',
+        accent: '#d64579', floorLine: 'rgba(214, 69, 121, 0.28)', topoLine: 'rgba(51, 28, 40, 0.38)',
+        particleRGB: '214, 69, 121', bgBase: '#fdf2f4',
+        washes: ['#fce0e8', '#f8e6f4', '#ffebe2']
+      },
+      mint: {
+        id: 'mint', name: 'Mint Mist', mode: 'Light', isLight: true, defaultPalette: 'jade',
+        swatch: 'linear-gradient(135deg, #effaf6 0%, #bcead9 58%, #0f9b78 100%)',
+        accent: '#0f9b78', floorLine: 'rgba(15, 155, 120, 0.28)', topoLine: 'rgba(18, 48, 41, 0.38)',
+        particleRGB: '15, 155, 120', bgBase: '#effaf6',
+        washes: ['#d4f4e8', '#dff4f7', '#eef7dc']
+      },
+      sky: {
+        id: 'sky', name: 'Sky Porcelain', mode: 'Light', isLight: true, defaultPalette: 'porcelain',
+        swatch: 'linear-gradient(135deg, #eff5fc 0%, #c4dbf7 58%, #2563eb 100%)',
+        accent: '#2563eb', floorLine: 'rgba(37, 99, 235, 0.28)', topoLine: 'rgba(20, 38, 64, 0.38)',
+        particleRGB: '37, 99, 235', bgBase: '#eff5fc',
+        washes: ['#d7e8fb', '#e2effa', '#e8e4fb']
+      },
+      peach: {
+        id: 'peach', name: 'Peach Sorbet', mode: 'Light', isLight: true, defaultPalette: 'sunset',
+        swatch: 'linear-gradient(135deg, #fff5ec 0%, #fbd2b5 58%, #e86c3a 100%)',
+        accent: '#e86c3a', floorLine: 'rgba(232, 108, 58, 0.28)', topoLine: 'rgba(56, 32, 21, 0.38)',
+        particleRGB: '232, 108, 58', bgBase: '#fff5ec',
+        washes: ['#fde2cc', '#fce8e4', '#fff2cc']
+      },
+      obsidian: {
+        id: 'obsidian', name: 'Obsidian Gallery', mode: 'Dark', isLight: false, defaultPalette: 'aurora',
+        swatch: 'linear-gradient(135deg, #0a0d14 0%, #1d263b 58%, #e2b96f 100%)',
+        accent: '#e2b96f', floorLine: 'rgba(226, 185, 111, 0.34)', topoLine: 'rgba(255, 255, 255, 0.45)',
+        particleRGB: '226, 185, 111', bgBase: '#0a0d14',
+        washes: ['#1b2342', '#2b1e36', '#112a36']
+      },
+      botanical: {
+        id: 'botanical', name: 'Botanical Night', mode: 'Dark', isLight: false, defaultPalette: 'jade',
+        swatch: 'linear-gradient(135deg, #081512 0%, #123b30 58%, #4ad6a8 100%)',
+        accent: '#4ad6a8', floorLine: 'rgba(74, 214, 168, 0.34)', topoLine: 'rgba(238, 245, 239, 0.45)',
+        particleRGB: '74, 214, 168', bgBase: '#081512',
+        washes: ['#0e382e', '#103338', '#1f3622']
+      }
+    };
+
+    const PALETTES = {
+      pastel:    { name: 'Pastel Dream',    stops: [[180,167,240],[245,174,203],[128,220,235],[252,232,174]] },
+      prism:     { name: 'Prism Rainbow',   stops: [[92,86,214],[44,142,245],[62,212,172],[248,196,86],[240,104,112]] },
+      aurora:    { name: 'Aurora Borealis', stops: [[18,98,118],[32,188,154],[72,226,238],[146,112,242],[232,96,178]] },
+      porcelain: { name: 'Porcelain Blue',  stops: [[240,248,255],[138,198,248],[46,118,228],[22,52,126]] },
+      sunset:    { name: 'Sunset Sorbet',   stops: [[255,204,158],[248,128,104],[244,146,176],[186,88,188],[108,68,176]] },
+      jade:      { name: 'Jade Blossom',    stops: [[124,226,198],[28,168,126],[190,238,164],[246,248,226]] },
+      velvet:    { name: 'Velvet Rose',     stops: [[250,204,218],[216,104,136],[146,42,82],[246,212,138]] },
+      arctic:    { name: 'Arctic Cyan',     stops: [[236,250,255],[124,224,242],[44,174,224],[42,96,176],[18,36,86]] }
+    };
+
+    const LIGHTING = {
+      gallery: { name: 'Gallery Soft', ambient: 0.42, diffuse: 0.62, rim: 0.24, spec: 0.28, shininess: 18, lx: 0.55, ly: 0.72, lz: 0.68 },
+      rim:     { name: 'Dramatic Rim', ambient: 0.20, diffuse: 0.68, rim: 0.62, spec: 0.55, shininess: 26, lx: -0.72, ly: 0.62, lz: 0.35 },
+      chrome:  { name: 'Liquid Chrome',ambient: 0.28, diffuse: 0.50, rim: 0.42, spec: 0.92, shininess: 46, lx: 0.62, ly: 0.68, lz: 0.58 },
+      plaster: { name: 'Matte Plaster',ambient: 0.58, diffuse: 0.55, rim: 0.12, spec: 0.06, shininess: 8,  lx: 0.48, ly: 0.78, lz: 0.62 }
+    };
+
+    /* =====================================================================
+       2. ALL 14 SCULPTURAL 3D FORMS
+       ===================================================================== */
+    const SCULPTURES = [
+      {
+        id: 'aurora-ring', num: '01', name: 'Aurora Ring', cat: 'Cosmic',
+        sub: 'Polar ring density sculpted by azimuthal ripples.',
+        story: 'Charged ribbons float along a luminous circular horizon, undulating in smooth angular harmonics inspired by Earth’s auroral oval.',
+        apps: [
+          ['✦', 'Photon Beam Optics', 'Laguerre–Gaussian ring lasers used for optical tweezers.'],
+          ['◎', 'Circular Radar Lobes', 'Azimuthal radiation shaping for 360° arrays.'],
+          ['◈', 'Auroral Oval Modeling', 'Geomagnetic plasma curtain intensity maps.'],
+          ['⚛', 'Particle Storage Rings', 'Beam density profile around accelerator tori.']
+        ],
+        domain: 'Polar Heightfield · z = f(r, θ)',
+        formula: '<span class="math-var">z</span> = exp(−<span class="math-frac"><span>(<span class="math-var">r</span> − <span class="math-var">R</span>)²</span><span>2σ²</span></span>) · [1 + 0.35 sin(<span class="math-var">k</span>θ)]',
+        glossary: [['R', 'Ring radius'], ['σ', 'Ring width'], ['k', 'Aurora ripple count']],
+        insight: 'Increasing k adds angular wave crests around the magnetic ring while σ softens the ridge profile.',
+        sliders: [
+          { key: 'R', label: 'Ring Radius R', min: 1.2, max: 3.1, step: 0.05, def: 2.2 },
+          { key: 's', label: 'Ring Width σ',  min: 0.25, max: 1.1, step: 0.05, def: 0.55 },
+          { key: 'k', label: 'Aurora Ripples k', min: 0, max: 10, step: 1, def: 5 }
+        ],
+        mode: 'grid', range: 4.1, zScale: 1.55, cam: { yaw: 0.72, pitch: 0.62, zoom: 1.0 },
+        evalZ: (x, y, p) => {
+          const r = Math.hypot(x, y), th = Math.atan2(y, x);
+          return Math.exp(-((r - p.R) ** 2) / (2 * p.s * p.s)) * (1 + 0.35 * Math.sin(p.k * th));
+        }
+      },
+      {
+        id: 'twin-spiral-galaxy', num: '02', name: 'Twin Spiral Galaxy', cat: 'Cosmic',
+        sub: 'Dual logarithmic arms swirling around a bright core.',
+        story: 'Density waves curl gracefully outward from a glowing nucleus, echoing how angular momentum arranges stars, cyclones, and botanical spirals.',
+        apps: [
+          ['✦', 'Astrophysics Spiral Arms', 'Galactic density wave propagation models.'],
+          ['◎', 'Vortex Turbulence', 'Swirling wake dissipation in fluid flows.'],
+          ['◈', 'Phyllotaxis Growth', 'Natural spiral packing in seeds and leaves.'],
+          ['⚛', 'Cyclone Eye Mapping', 'Pressure & wind-band curvature profiles.']
+        ],
+        domain: 'Polar Spiral · z = f(r, θ)',
+        formula: '<span class="math-var">z</span> = <span class="math-var">e</span><sup>−<span class="math-var">r</span>/2.4</sup> cos²(θ − <span class="math-frac"><span><span class="math-var">b</span></span><span>2</span></span> ln(<span class="math-var">r</span>+0.35)) + <span class="math-var">c</span>·<span class="math-var">e</span><sup>−1.1<span class="math-var">r</span>²</sup>',
+        glossary: [['b', 'Arm tightness'], ['m', 'Arm count bias'], ['c', 'Core bulge height']],
+        insight: 'Logarithmic phase winding produces self-similar spiral arms at every radial scale.',
+        sliders: [
+          { key: 'b', label: 'Arm Tightness b', min: 1.5, max: 7.5, step: 0.2, def: 4.2 },
+          { key: 'm', label: 'Arm Count',       min: 1, max: 4, step: 1, def: 2 },
+          { key: 'c', label: 'Core Bulge',      min: 0.2, max: 1.6, step: 0.05, def: 0.85 }
+        ],
+        mode: 'grid', range: 4.2, zScale: 1.35, cam: { yaw: 0.8, pitch: 0.72, zoom: 1.0 },
+        evalZ: (x, y, p) => {
+          const r = Math.hypot(x, y), th = Math.atan2(y, x);
+          const arm = Math.pow(0.5 + 0.5 * Math.cos(p.m * th - p.b * Math.log(r + 0.35)), 2);
+          return Math.exp(-r / 2.4) * arm + p.c * Math.exp(-1.1 * r * r);
+        }
+      },
+      {
+        id: 'lotus-blossom', num: '03', name: 'Lotus Blossom', cat: 'Organic',
+        sub: 'Layered rose-curve petals opening toward daylight.',
+        story: 'Harmonic cosine lobes unfold radially around a tranquil center cup, balancing biological softness with crisp geometric symmetry.',
+        apps: [
+          ['✦', 'Acoustic Membranes', 'Resonant speaker cone nodal geometry.'],
+          ['◎', 'Antenna Patterns', 'Multi-lobe directional signal blooms.'],
+          ['◈', 'Floral Morphometrics', 'Quantifying petal curvature in botany.'],
+          ['⚛', 'Optical Diffraction', 'Aperture harmonic ring patterns.']
+        ],
+        domain: 'Polar Rose · z = f(r, θ)',
+        formula: '<span class="math-var">z</span> = <span class="math-var">e</span><sup>−(<span class="math-var">r</span>−<span class="math-var">f</span>)²/0.8</sup> cos²(<span class="math-frac"><span><span class="math-var">n</span>θ</span><span>2</span></span>) + <span class="math-var">d</span>·<span class="math-var">e</span><sup>−2<span class="math-var">r</span>²</sup>',
+        glossary: [['n', 'Petal count (3–9)'], ['f', 'Bloom flare radius'], ['d', 'Cup center depth']],
+        insight: 'Changing integer n directly swaps the rotational symmetry order of the entire bloom.',
+        sliders: [
+          { key: 'n', label: 'Petal Count n', min: 3, max: 9, step: 1, def: 6 },
+          { key: 'f', label: 'Bloom Flare',   min: 1.3, max: 3.1, step: 0.1, def: 2.2 },
+          { key: 'd', label: 'Cup Depth',     min: 0.2, max: 1.5, step: 0.05, def: 0.85 }
+        ],
+        mode: 'grid', range: 4.1, zScale: 1.45, cam: { yaw: 0.72, pitch: 0.66, zoom: 1.0 },
+        evalZ: (x, y, p) => {
+          const r = Math.hypot(x, y), th = Math.atan2(y, x);
+          const outer = Math.exp(-((r - p.f) ** 2) / 0.78) * (0.25 + 0.9 * Math.pow(Math.cos(p.n * th * 0.5), 2));
+          const inner = 0.45 * Math.exp(-((r - p.f * 0.52) ** 2) / 0.35) * (0.3 + 0.7 * Math.pow(Math.sin(p.n * th * 0.5), 2));
+          return outer + inner + p.d * Math.exp(-1.9 * r * r);
+        }
+      },
+      {
+        id: 'crescent-eclipse', num: '04', name: 'Crescent Eclipse', cat: 'Cosmic',
+        sub: 'A razor-thin solar crescent sculpted by shadow occlusion.',
+        story: 'Subtracting an offset shadow Gaussian from a broader luminous disk carves a dramatic crescent silhouette with a tilted corona rim.',
+        apps: [
+          ['✦', 'Lunar Phase Light', 'Illumination crescent modeling across orbits.'],
+          ['◎', 'Wind & Compass Roses', 'Strongly directional angular density.'],
+          ['◈', 'Shadow Penumbras', 'Soft edge optical occlusion curves.'],
+          ['⚛', 'Spatial Drift Fields', 'Asymmetric advection plumes.']
+        ],
+        domain: 'Occluded Gaussian · z = f(x, y)',
+        formula: '<span class="math-var">z</span> = max(0, <span class="math-var">e</span><sup>−<span class="math-var">r</span>²/<span class="math-var">w</span></sup> − 0.9 <span class="math-var">e</span><sup>−((<span class="math-var">x</span>−<span class="math-var">d</span>)²+<span class="math-var">y</span>²)/0.65<span class="math-var">w</span></sup>) + <span class="math-var">t</span>·<span class="math-var">x</span>',
+        glossary: [['d', 'Eclipse offset'], ['w', 'Crescent thickness'], ['t', 'Rim peak tilt']],
+        insight: 'As d approaches zero, the crescent narrows into a delicate glowing ring eclipse.',
+        sliders: [
+          { key: 'd', label: 'Eclipse Offset d',   min: 0.25, max: 1.8, step: 0.05, def: 0.95 },
+          { key: 'w', label: 'Crescent Thickness', min: 1.6, max: 5.5, step: 0.1, def: 3.4 },
+          { key: 't', label: 'Rim Peak Tilt',      min: -0.22, max: 0.22, step: 0.02, def: 0.04 }
+        ],
+        mode: 'grid', range: 4.1, zScale: 1.45, cam: { yaw: 0.85, pitch: 0.62, zoom: 1.0 },
+        evalZ: (x, y, p) => {
+          const sun = Math.exp(-(x * x + y * y) / p.w);
+          const moon = 0.88 * Math.exp(-(((x - p.d) ** 2) + y * y) / (p.w * 0.65));
+          return Math.max(0, sun - moon) * 1.45 + p.t * x * sun;
+        }
+      },
+      {
+        id: 'crown-wave', num: '05', name: 'Crown Wave (Chladni)', cat: 'Wave',
+        sub: 'Standing-wave resonance frozen into a sculpted plate.',
+        story: 'Named after Ernst Chladni’s acoustic plates, two orthogonal cosine modes interfere inside a soft decay envelope to raise geometric nodal crowns.',
+        apps: [
+          ['✦', 'Violin & Drumheads', 'Visualizing musical standing-wave nodes.'],
+          ['◎', 'Quantum Eigenstates', '2D particle-in-a-box wavefunctions.'],
+          ['◈', 'Microfluidics Sorting', 'Acoustic standing-wave cell trapping.'],
+          ['⚛', 'Room Acoustics', 'Reflective ceiling mode shaping.']
+        ],
+        domain: 'Eigenmode Wave · z = f(x, y)',
+        formula: '<span class="math-var">z</span> = <span class="math-var">e</span><sup>−<span class="math-var">r</span>²/<span class="math-var">D</span></sup> [cos(<span class="math-var">mx</span>)cos(<span class="math-var">ny</span>) − cos(<span class="math-var">nx</span>)cos(<span class="math-var">my</span>)]',
+        glossary: [['m', 'Mode index m'], ['n', 'Mode index n'], ['D', 'Decay envelope']],
+        insight: 'When m = n the wave cancels to a flat plate; unequal integers produce crisp symmetric crowns.',
+        sliders: [
+          { key: 'm', label: 'Mode m',         min: 1, max: 5, step: 0.5, def: 2 },
+          { key: 'n', label: 'Mode n',         min: 1, max: 5, step: 0.5, def: 3.5 },
+          { key: 'D', label: 'Decay Envelope', min: 4, max: 18, step: 0.5, def: 9.5 }
+        ],
+        mode: 'grid', range: 4.1, zScale: 1.5, cam: { yaw: 0.72, pitch: 0.65, zoom: 1.0 },
+        evalZ: (x, y, p) => {
+          const r2 = x * x + y * y;
+          return Math.exp(-r2 / p.D) * (Math.cos(p.m * x * 0.68) * Math.cos(p.n * y * 0.68) - Math.cos(p.n * x * 0.68) * Math.cos(p.m * y * 0.68)) * 0.85;
+        }
+      },
+      {
+        id: 'caldera-spire', num: '06', name: 'Caldera & Spire', cat: 'Terrain',
+        sub: 'A volcanic outer crater cradling a soaring central needle.',
+        story: 'Two distinct radial regimes coexist across a serene moat: a sweeping circular caldera ridge encircling a slender vertical spire at the origin.',
+        apps: [
+          ['✦', 'Volcanic Calderas', 'Resurgent dome inside a collapsed crater.'],
+          ['◎', 'Airy Laser Beams', 'Bright core surrounded by diffraction rings.'],
+          ['◈', 'Bimodal Clustering', 'Spatial core + ring mixture models.'],
+          ['⚛', 'Shockwave Rings', 'Concentric wave rebound around impact.']
+        ],
+        domain: 'Radial Mixture · z = f(r)',
+        formula: '<span class="math-var">z</span> = 0.75 <span class="math-var">e</span><sup>−(<span class="math-var">r</span>−<span class="math-var">R</span>)²/<span class="math-var">w</span></sup> + <span class="math-var">h</span>·<span class="math-var">e</span><sup>−<span class="math-var">r</span>²/0.24</sup>',
+        glossary: [['R', 'Ring radius'], ['h', 'Spire height'], ['w', 'Crater width']],
+        insight: 'Balances a slender Gaussian core spike against an annular rim mixture component.',
+        sliders: [
+          { key: 'R', label: 'Ring Radius R', min: 1.5, max: 3.3, step: 0.1, def: 2.5 },
+          { key: 'h', label: 'Spire Height h', min: 0.4, max: 2.0, step: 0.05, def: 1.4 },
+          { key: 'w', label: 'Crater Width',   min: 0.18, max: 0.85, step: 0.03, def: 0.36 }
+        ],
+        mode: 'grid', range: 4.2, zScale: 1.35, cam: { yaw: 0.76, pitch: 0.56, zoom: 1.0 },
+        evalZ: (x, y, p) => {
+          const r = Math.hypot(x, y);
+          return 0.75 * Math.exp(-((r - p.R) ** 2) / p.w) + p.h * Math.exp(-(r * r) / 0.24);
+        }
+      },
+      {
+        id: 'ribbon-torus', num: '07', name: 'Ribbon Torus', cat: 'Parametric',
+        sub: 'A twisted Möbius-inspired ribbon wrapped in 3D space.',
+        story: 'Constructed as a true 3D parametric manifold, the cross-section twists smoothly around a floating ring—eliminating every seam and edge.',
+        apps: [
+          ['✦', 'Toroidal Statistics', 'Bivariate circular angle distributions.'],
+          ['◎', 'Ramachandran Plots', 'Protein backbone dihedral angles (φ, ψ).'],
+          ['◈', 'Tokamak Plasma', 'Helical magnetic confinement coils.'],
+          ['⚛', 'Seasonal Cycles', 'Day-of-year × hour-of-day activity.']
+        ],
+        domain: 'Parametric 3D · [x(u,v), y(u,v), z(u,v)]',
+        formula: 'ρ = <span class="math-var">R</span> + <span class="math-var">r</span>[0.65 + <span class="math-var">a</span>·cos(<span class="math-var">v</span> + <span class="math-frac"><span><span class="math-var">n</span></span><span>2</span></span><span class="math-var">u</span>)] cos(<span class="math-var">v</span>)',
+        glossary: [['r', 'Tube thickness'], ['n', 'Twist lobes'], ['a', 'Wave amplitude']],
+        insight: 'Odd twist counts mimic Möbius half-turns as the cross-section orbits once around the torus.',
+        sliders: [
+          { key: 'r', label: 'Tube Thickness r', min: 0.45, max: 1.25, step: 0.05, def: 0.85 },
+          { key: 'n', label: 'Twist Lobes n',    min: 1, max: 6, step: 1, def: 3 },
+          { key: 'a', label: 'Wave Amplitude',   min: 0.05, max: 0.65, step: 0.04, def: 0.42 }
+        ],
+        mode: 'parametric', zScale: 1.0, cam: { yaw: 0.68, pitch: 0.56, zoom: 1.02 },
+        evalParam: (u, v, p) => {
+          const U = u * Math.PI * 2, V = v * Math.PI * 2;
+          const twist = 0.5 * p.n * U;
+          const rad = p.r * (0.68 + p.a * Math.cos(V + twist));
+          return {
+            x: (2.35 + rad * Math.cos(V)) * Math.cos(U),
+            y: (2.35 + rad * Math.cos(V)) * Math.sin(U),
+            z: rad * Math.sin(V) + 0.38 * Math.sin(p.n * U * 0.5),
+            c: 0.5 + 0.5 * Math.sin(V + twist)
+          };
+        }
+      },
+      {
+        id: 'dragon-spine-ridge', num: '08', name: 'Dragon Spine Ridge', cat: 'Terrain',
+        sub: 'An undulating alpine crest ribbed with wind-carved scales.',
+        story: 'A sinuous S-curve ridge sweeps across the valley while harmonic ribbing echoes eroded mountain armor and aerodynamic shear crests.',
+        apps: [
+          ['✦', 'Mountain Geodesy', 'Correlated elevation ridge erosion.'],
+          ['◎', 'Risk Ridges', 'Correlated time-series tail manifolds.'],
+          ['◈', 'Neural Fields', 'Oriented Gabor receptive kernels.'],
+          ['⚛', 'Shear Instability', 'Kelvin–Helmholtz fluid wave crests.']
+        ],
+        domain: 'Correlated Ridge · z = f(x, y)',
+        formula: '<span class="math-var">z</span> = <span class="math-var">e</span><sup>−(<span class="math-var">y</span> − ρ·sin <span class="math-var">x</span>)²/0.48</sup> [0.7 + 0.3 cos(<span class="math-var">kx</span>)]',
+        glossary: [['ρ', 'Spine bend/correlation'], ['u', 'Ridge undulation'], ['k', 'Plate frequency']],
+        insight: 'Bending ρ curves the correlation axis from a straight crest into a sweeping dragon spine.',
+        sliders: [
+          { key: 'rho', label: 'Spine Correlation ρ', min: 0.2, max: 2.0, step: 0.08, def: 1.25 },
+          { key: 'u',   label: 'Ridge Undulation',    min: 0.4, max: 1.8, step: 0.08, def: 0.9 },
+          { key: 'k',   label: 'Plate Frequency',     min: 1.0, max: 6.0, step: 0.25, def: 3.25 }
+        ],
+        mode: 'grid', range: 4.2, zScale: 1.5, cam: { yaw: 0.85, pitch: 0.58, zoom: 1.0 },
+        evalZ: (x, y, p) => {
+          const d = y - p.rho * Math.sin(p.u * x);
+          return Math.exp(-(d * d) / 0.48 - (x * x) / 11.5) * (0.7 + 0.3 * Math.cos(p.k * x));
+        }
+      },
+      {
+        id: 'butterfly-saddle', num: '09', name: 'Butterfly Saddle', cat: 'Parametric',
+        sub: 'Four soaring winged lobes suspended across a calm waist.',
+        story: 'A hyperbolic paraboloid lifted into symmetric butterfly wings, showing how minimax equilibrium saddles hide steep rising flanks.',
+        apps: [
+          ['✦', 'Game Theory Minimax', 'Equilibrium payoff saddle geometry.'],
+          ['◎', 'Stress Tensors', 'Aerospace plate buckling modes.'],
+          ['◈', 'Economic Utility', 'Trade-off indifference contours.'],
+          ['⚛', 'Catastrophe Theory', 'Bifurcation equilibrium manifolds.']
+        ],
+        domain: 'Hyperbolic Saddle · z = f(x, y)',
+        formula: '<span class="math-var">z</span> = <span class="math-var">e</span><sup>−<span class="math-var">r</span>²/<span class="math-var">s</span></sup> [<span class="math-var">a</span>(<span class="math-var">x</span>² − <span class="math-var">y</span>²) + <span class="math-var">b</span>·<span class="math-var">x</span>²<span class="math-var">y</span>²]',
+        glossary: [['s', 'Wing span'], ['a', 'Saddle steepness'], ['b', 'Lobe curl']],
+        insight: 'At the origin the slope is zero in both axes yet curves upward along x and downward along y.',
+        sliders: [
+          { key: 's', label: 'Wing Span',        min: 4.0, max: 11.0, step: 0.3, def: 7.2 },
+          { key: 'a', label: 'Saddle Steepness', min: 0.1, max: 0.9, step: 0.04, def: 0.42 },
+          { key: 'b', label: 'Lobe Curl',        min: 0.1, max: 0.9, step: 0.04, def: 0.48 }
+        ],
+        mode: 'grid', range: 3.9, zScale: 1.4, cam: { yaw: 0.72, pitch: 0.58, zoom: 1.0 },
+        evalZ: (x, y, p) => Math.exp(-(x * x + y * y) / p.s) * (p.a * (x * x - y * y) + p.b * x * x * y * y) * 0.55
+      },
+      {
+        id: 'starburst-constellation', num: '10', name: 'Starburst Constellation', cat: 'Cosmic',
+        sub: 'Radiant star rays erupting symmetrically around a nexus.',
+        story: 'Crisp angular rays converge into a central star core, recalling telescope diffraction spikes and symmetric X-ray crystallography stars.',
+        apps: [
+          ['✦', 'X-Ray Diffraction', 'Crystal lattice Laue star patterns.'],
+          ['◎', 'Telescope Spikes', 'Aperture spider diffraction flares.'],
+          ['◈', 'Network Centrality', 'Radiating hub influence topology.'],
+          ['⚛', 'Sonar Signatures', 'Directional burst echo lobes.']
+        ],
+        domain: 'Polar Star Harmonics · z = f(r, θ)',
+        formula: '<span class="math-var">z</span> = <span class="math-var">e</span><sup>−<span class="math-var">r</span>/2.2</sup> |cos(<span class="math-frac"><span><span class="math-var">k</span>θ</span><span>2</span></span>)|<sup><span class="math-var">p</span></sup> + <span class="math-var">c</span>·<span class="math-var">e</span><sup>−1.4<span class="math-var">r</span>²</sup>',
+        glossary: [['k', 'Ray count'], ['p', 'Ray sharpness'], ['c', 'Central flare']],
+        insight: 'Raising exponent p focuses wide petals into razor-sharp astronomical light rays.',
+        sliders: [
+          { key: 'k', label: 'Ray Count k',   min: 4, max: 12, step: 1, def: 7 },
+          { key: 'p', label: 'Sharpness p',   min: 1.5, max: 8, step: 0.5, def: 4.5 },
+          { key: 'c', label: 'Central Flare', min: 0.0, max: 1.2, step: 0.05, def: 0.45 }
+        ],
+        mode: 'grid', range: 4.1, zScale: 1.5, cam: { yaw: 0.72, pitch: 0.68, zoom: 1.0 },
+        evalZ: (x, y, p) => {
+          const r = Math.hypot(x, y), th = Math.atan2(y, x);
+          return Math.exp(-r / 2.2) * Math.pow(Math.abs(Math.cos(p.k * th * 0.5)), p.p) + p.c * Math.exp(-r * r * 1.4);
+        }
+      },
+      {
+        id: 'meteor-flare', num: '11', name: 'Meteor Flare', cat: 'Cosmic',
+        sub: 'A blazing bow-shock head trailing a sweeping luminous wake.',
+        story: 'Extreme asymmetry compresses energy into a glowing leading bow shock while streaming a delicate heavy-tailed ion wake across twilight space.',
+        apps: [
+          ['✦', 'Comet Ion Tails', 'Solar wind plasma coma dispersion.'],
+          ['◎', 'Flood Plumes', 'Extreme-value heavy-tailed surges.'],
+          ['◈', 'Smoke Dispersion', 'Downwind Gaussian plume drift.'],
+          ['⚛', 'Shock Tails', 'Skewed financial volatility smiles.']
+        ],
+        domain: 'Skewed Plume · z = f(u, v)',
+        formula: '<span class="math-var">z</span> = <span class="math-var">e</span><sup>−(<span class="math-var">u</span>²+2<span class="math-var">v</span>²)/<span class="math-var">h</span></sup> + α·<span class="math-var">e</span><sup>−<span class="math-var">u</span>/<span class="math-var">L</span> − <span class="math-var">v</span>²/0.55</sup>',
+        glossary: [['L', 'Tail length'], ['a', 'Skewness α'], ['h', 'Head sharpness']],
+        insight: 'A classic visual metaphor for right-skewed distributions with compact peaks and long tails.',
+        sliders: [
+          { key: 'L', label: 'Tail Length L',  min: 1.0, max: 4.2, step: 0.1, def: 2.6 },
+          { key: 'a', label: 'Skewness α',     min: 0.2, max: 1.3, step: 0.05, def: 0.78 },
+          { key: 'h', label: 'Head Sharpness', min: 0.45, max: 1.8, step: 0.05, def: 0.9 }
+        ],
+        mode: 'grid', range: 4.2, zScale: 1.45, cam: { yaw: 0.88, pitch: 0.58, zoom: 1.0 },
+        evalZ: (x, y, p) => {
+          const ca = Math.cos(0.48), sa = Math.sin(0.48);
+          const u = x * ca + y * sa, v = -x * sa + y * ca;
+          const head = Math.exp(-(((u + 1.2) ** 2) * 1.1 + v * v * 2.2) / p.h);
+          const tail = u > -1.2 ? p.a * Math.exp(-(u + 1.2) / p.L - (v * v) / 0.55) : 0;
+          return 1.15 * head + tail;
+        }
+      },
+      {
+        id: 'terraced-ziggurat', num: '12', name: 'Terraced Ziggurat', cat: 'Architecture',
+        sub: 'Concentric harmonic pyramid strata carved along crisp edges.',
+        story: 'Smoothly quantized Manhattan elevation contours carve architectural steps into a luminous terraced pyramid inspired by ancient ziggurats.',
+        apps: [
+          ['✦', 'Rice Terraces', 'Contoured hillside hydrology steps.'],
+          ['◎', 'Quantile Binning', 'Discrete elevation stratification.'],
+          ['◈', 'Stepped Acoustics', 'Diffuser stair geometry in halls.'],
+          ['⚛', 'LiDAR Slicing', 'Topographic layer reconstruction.']
+        ],
+        domain: 'Quantized L₁ Pyramid · z = f(x, y)',
+        formula: '<span class="math-var">z</span> = softstep<sub><span class="math-var">k</span></sub>[exp(−(|<span class="math-var">x</span>| + |<span class="math-var">y</span>|) / <span class="math-var">m</span>)]',
+        glossary: [['k', 'Tier count (3–9)'], ['s', 'Step crispness'], ['m', 'Pyramid slope']],
+        insight: 'The L₁ norm |x|+|y| generates crisp diamond contours instead of circular rings.',
+        sliders: [
+          { key: 'k', label: 'Tier Count k',   min: 3, max: 9, step: 1, def: 6 },
+          { key: 's', label: 'Step Crispness', min: 0.03, max: 0.25, step: 0.01, def: 0.08 },
+          { key: 'm', label: 'Pyramid Slope',  min: 1.5, max: 3.4, step: 0.1, def: 2.3 }
+        ],
+        mode: 'grid', range: 4.1, zScale: 1.55, cam: { yaw: 0.78, pitch: 0.62, zoom: 1.0 },
+        evalZ: (x, y, p) => {
+          const raw = Math.exp(-(Math.abs(x) + Math.abs(y)) / p.m);
+          const st = raw * p.k;
+          return (Math.floor(st) + 0.5 + 0.5 * Math.tanh(((st % 1) - 0.5) / p.s)) / p.k;
+        }
+      },
+      {
+        id: 'twin-peaks-arch', num: '13', name: 'Twin Peaks Arch', cat: 'Architecture',
+        sub: 'Two soaring spires linked by a suspended catenary bridge.',
+        story: 'Dual harmonic summits frame a glowing arch bridge, illustrating the minimum-energy transition corridor uniting two distinct peaks.',
+        apps: [
+          ['✦', 'Migration Corridors', 'Dual-habitat species pathways.'],
+          ['◎', 'Gaussian Mixtures', 'Two-population density overlap.'],
+          ['◈', 'Magnetic Dipoles', 'Twin-pole potential field wells.'],
+          ['⚛', 'Coupled Oscillators', 'Double-well energy barriers.']
+        ],
+        domain: 'Bimodal Bridge · z = f(x, y)',
+        formula: '<span class="math-var">z</span> = <span class="math-var">e</span><sup>−((<span class="math-var">x</span>−<span class="math-var">d</span>)²+<span class="math-var">y</span>²)/<span class="math-var">s</span></sup> + <span class="math-var">e</span><sup>−((<span class="math-var">x</span>+<span class="math-var">d</span>)²+<span class="math-var">y</span>²)/<span class="math-var">s</span></sup> + <span class="math-var">b</span>·bridge',
+        glossary: [['d', 'Peak separation'], ['b', 'Bridge arch height'], ['s', 'Peak sharpness']],
+        insight: 'Lowering bridge height reveals the deep saddle pass separating the two peaks.',
+        sliders: [
+          { key: 'd', label: 'Peak Separation d', min: 1.2, max: 2.9, step: 0.1, def: 2.1 },
+          { key: 'b', label: 'Bridge Height b',   min: 0.05, max: 0.9, step: 0.05, def: 0.48 },
+          { key: 's', label: 'Peak Sharpness',    min: 0.4, max: 1.5, step: 0.05, def: 0.85 }
+        ],
+        mode: 'grid', range: 4.3, zScale: 1.45, cam: { yaw: 0.72, pitch: 0.56, zoom: 1.0 },
+        evalZ: (x, y, p) => {
+          const p1 = Math.exp(-(((x - p.d) ** 2) + y * y) / p.s);
+          const p2 = Math.exp(-(((x + p.d) ** 2) + y * y) / p.s);
+          const bridge = p.b * Math.exp(-(x * x) / (p.d * p.d * 0.95) - (y * y) / 0.36);
+          return p1 + p2 + bridge;
+        }
+      },
+      {
+        id: 'jellyfish-bell', num: '14', name: 'Jellyfish Bell', cat: 'Parametric',
+        sub: 'A luminous deep-sea dome with delicate scalloped flutes.',
+        story: 'A pure parametric spherical shell tapers downward into ruffled radial lobes inspired by bioluminescent pelagic medusae drifting in deep water.',
+        apps: [
+          ['✦', 'Marine Propulsion', 'Pulsing bell fluid vortex dynamics.'],
+          ['◎', 'Umbrella Domes', 'Thin-shell radial canopy design.'],
+          ['◈', 'Acoustic Cones', 'Fluted speaker rim dispersion.'],
+          ['⚛', 'Bioluminescence', 'Translucent dome shape morphing.']
+        ],
+        domain: 'Parametric Dome · [x(u,v), y(u,v), z(u,v)]',
+        formula: '<span class="math-var">r</span> = <span class="math-var">f</span>·sin(<span class="math-var">v</span>)[1 + <span class="math-var">t</span>·cos(<span class="math-var">nu</span>)sin²<span class="math-var">v</span>], &nbsp; <span class="math-var">z</span> = 2.4 cos(<span class="math-var">v</span>)',
+        glossary: [['n', 'Scallop count'], ['f', 'Bell flare'], ['t', 'Tentacle ripple']],
+        insight: 'Smooth trigonometric modulation along v turns a simple sphere into an organic undulating bell.',
+        sliders: [
+          { key: 'n', label: 'Scallop Count n', min: 5, max: 14, step: 1, def: 9 },
+          { key: 'f', label: 'Bell Flare',      min: 1.7, max: 2.9, step: 0.1, def: 2.3 },
+          { key: 't', label: 'Tentacle Ripple', min: 0.04, max: 0.32, step: 0.02, def: 0.16 }
+        ],
+        mode: 'parametric', zScale: 0.95, cam: { yaw: 0.72, pitch: 0.45, zoom: 1.02 },
+        evalParam: (u, v, p) => {
+          const U = u * Math.PI * 2, V = v * 2.15;
+          const ruffle = 1 + p.t * Math.cos(p.n * U) * Math.pow(Math.sin(V * 0.85), 2);
+          const rad = p.f * Math.sin(V) * ruffle;
+          return {
+            x: rad * Math.cos(U),
+            y: rad * Math.sin(U),
+            z: 2.35 * Math.cos(V) + 0.18 * Math.sin(p.n * U) * Math.pow(v, 3),
+            c: 0.5 + 0.5 * Math.cos(V)
+          };
+        }
+      }
+    ];
+
+    /* =====================================================================
+       3. STATE & SAFE LOCALSTORAGE
+       ===================================================================== */
+    function readStore(k, fallback) {
+      try { const v = localStorage.getItem(k); return v !== null ? v : fallback; } catch { return fallback; }
+    }
+    function writeStore(k, v) {
+      try { localStorage.setItem(k, v); } catch {}
+    }
+
+    const savedTheme = readStore('lumina-theme', 'pearl');
+    const savedPal = readStore('lumina-pal', '');
+    const savedMat = readStore('lumina-mat', 'velvet');
+
+    const state = {
+      theme: THEMES[savedTheme] ? savedTheme : 'pearl',
+      idx: 0,
+      params: {},
+      palette: PALETTES[savedPal] ? savedPal : (THEMES[savedTheme]?.defaultPalette || 'pastel'),
+      material: ['velvet', 'glass', 'wireframe', 'topo'].includes(savedMat) ? savedMat : 'velvet',
+      lighting: 'gallery',
+      floorContour: false,
+      spinThumb: true,
+      particles: true,
+      orbit: true,
+      pulse: false,
+      res: 38,
+      tour: false,
+      tourMs: 6000,
+      tourStart: 0,
+      diptych: false,
+      dipSync: true,
+      dipA: 0,
+      dipB: 5,
+      dipParamsA: {},
+      dipParamsB: {},
+      zen: false,
+      bgSlot: 'a',
+      catFilter: 'all',
+      cam: { yaw: 0.72, pitch: 0.62, zoom: 1.0 },
+      camDipA: { yaw: 0.72, pitch: 0.62, zoom: 1.0 },
+      camDipB: { yaw: 0.76, pitch: 0.56, zoom: 1.0 },
+      pulseT: 0
+    };
+
+    const defParams = (sc) => { const p = {}; sc.sliders.forEach(s => p[s.key] = s.def); return p; };
+    state.params = defParams(SCULPTURES[0]);
+    state.dipParamsA = defParams(SCULPTURES[state.dipA]);
+    state.dipParamsB = defParams(SCULPTURES[state.dipB]);
+
+    const curSc = () => SCULPTURES[state.idx];
+
+    let toastTimer = null;
+    function toast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2000);
+    }
+
+    /* =====================================================================
+       4. PALETTE INTERPOLATION & PROCEDURAL BACKDROP PAINTER
+       ===================================================================== */
+    function samplePalette(palKey, t) {
+      const pal = PALETTES[palKey] || PALETTES.pastel;
+      const stops = pal.stops;
+      const clamped = Math.max(0, Math.min(1, Number.isFinite(t) ? t : 0.5));
+      const pos = clamped * (stops.length - 1);
+      const i = Math.min(stops.length - 2, Math.floor(pos));
+      const f = pos - i;
+      const a = stops[i], b = stops[i + 1];
+      return [
+        Math.round(a[0] + (b[0] - a[0]) * f),
+        Math.round(a[1] + (b[1] - a[1]) * f),
+        Math.round(a[2] + (b[2] - a[2]) * f)
+      ];
+    }
+
+    const bgCache = new Map();
+    function seeded(seed) {
+      let s = seed >>> 0;
+      return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
+    }
+
+    function paintBackdrop(themeId, sc, W = 640, H = 360) {
+      const key = `${themeId}:${sc.id}`;
+      if (bgCache.has(key)) return bgCache.get(key);
+
+      const t = THEMES[themeId] || THEMES.pearl;
+      const cv = document.createElement('canvas');
+      cv.width = W; cv.height = H;
+      const ctx = cv.getContext('2d');
+      const rnd = seeded((themeId + sc.id).split('').reduce((a, ch) => a * 31 + ch.charCodeAt(0), 19));
+
+      // Luminous base sky gradient
+      const sky = ctx.createLinearGradient(0, 0, W * 0.4, H);
+      sky.addColorStop(0, t.bgBase);
+      sky.addColorStop(0.55, t.washes[0]);
+      sky.addColorStop(1, t.washes[1]);
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, W, H);
+
+      // Soft painterly radial washes
+      const wash = (cx, cy, r, hex, alpha) => {
+        const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, r);
+        g.addColorStop(0, hex);
+        g.addColorStop(1, 'rgba(255,255,255,0)');
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = g;
+        ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      };
+      wash(W * 0.30, H * 0.36, W * 0.42, t.washes[2], t.isLight ? 0.72 : 0.65);
+      wash(W * 0.72, H * 0.60, W * 0.38, t.washes[1], t.isLight ? 0.68 : 0.62);
+      wash(W * 0.50, H * 0.18, W * 0.34, t.washes[0], 0.55);
+
+      // Subtle motif artwork
+      ctx.save();
+      const strokeCol = t.isLight ? 'rgba(60,65,90,0.08)' : 'rgba(255,255,255,0.12)';
+      const id = sc.id;
+      if (id === 'aurora-ring' || id === 'ribbon-torus') {
+        for (let b = 0; b < 3; b++) {
+          ctx.beginPath();
+          for (let x = 0; x <= W; x += 24) {
+            const y = H * (0.30 + b * 0.11) + Math.sin(x * 0.008 + b * 1.4) * H * 0.11;
+            if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          }
+          ctx.strokeStyle = t.isLight ? t.accent : t.washes[2];
+          ctx.globalAlpha = t.isLight ? 0.08 : 0.25;
+          ctx.lineWidth = H * 0.10;
+          ctx.lineCap = 'round';
+          ctx.stroke();
+        }
+      } else if (id === 'twin-spiral-galaxy' || id === 'starburst-constellation') {
+        ctx.globalAlpha = t.isLight ? 0.22 : 0.5;
+        ctx.fillStyle = t.isLight ? t.accent : '#ffffff';
+        for (let i = 0; i < 65; i++) {
+          ctx.beginPath();
+          ctx.arc(rnd() * W, rnd() * H, rnd() * 1.6 + 0.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      } else if (id === 'crescent-eclipse') {
+        ctx.globalAlpha = t.isLight ? 0.12 : 0.28;
+        ctx.strokeStyle = t.accent;
+        ctx.lineWidth = 18;
+        ctx.beginPath(); ctx.arc(W * 0.45, H * 0.48, H * 0.30, 0, Math.PI * 2); ctx.stroke();
+      } else if (id === 'crown-wave' || id === 'lotus-blossom') {
+        ctx.globalAlpha = 1;
+        ctx.strokeStyle = strokeCol;
+        ctx.lineWidth = 1.2;
+        for (let i = 1; i <= 6; i++) {
+          ctx.beginPath();
+          ctx.ellipse(W * 0.46, H * 0.54, i * 48, i * 24, 0, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+      } else if (id === 'meteor-flare') {
+        ctx.globalAlpha = t.isLight ? 0.15 : 0.32;
+        ctx.strokeStyle = t.accent;
+        ctx.lineWidth = 2;
+        for (let i = 0; i < 5; i++) {
+          const sx = W * (0.25 + rnd() * 0.65), sy = H * (0.08 + rnd() * 0.45);
+          ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(sx - 150, sy + 75); ctx.stroke();
+        }
+      } else {
+        // Layered gentle misty hills/terraces
+        for (let l = 0; l < 3; l++) {
+          ctx.fillStyle = t.isLight ? t.washes[l % 3] : 'rgba(0,0,0,0.22)';
+          ctx.globalAlpha = t.isLight ? 0.48 - l * 0.08 : 0.35 + l * 0.12;
+          ctx.beginPath();
+          ctx.moveTo(0, H);
+          const by = H * (0.62 + l * 0.10);
+          for (let x = 0; x <= W; x += 28) {
+            ctx.lineTo(x, by - Math.sin(x * 0.009 + l * 1.7) * 26 - rnd() * 8);
+          }
+          ctx.lineTo(W, H); ctx.closePath(); ctx.fill();
+        }
+      }
+      ctx.restore();
+
+      const url = cv.toDataURL('image/jpeg', 0.84);
+      bgCache.set(key, url);
+      return url;
+    }
+
+    /* =====================================================================
+       5. CUSTOM 60 FPS PURE CANVAS 2D 3D SURFACE RENDERING ENGINE
+       ===================================================================== */
+    function safeNum(v, fallback = 0) { return Number.isFinite(v) ? v : fallback; }
+
+    function buildMesh(sc, params, res) {
+      const N = res;
+      const pts = new Array(N);
+      let zMin = Infinity, zMax = -Infinity;
+      const zs = sc.zScale || 1.0;
+
+      if (sc.mode === 'grid') {
+        const R = sc.range;
+        for (let j = 0; j < N; j++) {
+          const y = -R + (2 * R * j) / (N - 1);
+          const row = new Array(N);
+          for (let i = 0; i < N; i++) {
+            const x = -R + (2 * R * i) / (N - 1);
+            const zv = safeNum(sc.evalZ(x, y, params), 0) * zs;
+            if (zv < zMin) zMin = zv;
+            if (zv > zMax) zMax = zv;
+            row[i] = { x: x * 0.72, y: y * 0.72, z: zv * 0.95, c: zv };
+          }
+          pts[j] = row;
+        }
+      } else {
+        for (let j = 0; j < N; j++) {
+          const v = j / (N - 1);
+          const row = new Array(N);
+          for (let i = 0; i < N; i++) {
+            const u = i / (N - 1);
+            const p = sc.evalParam(u, v, params);
+            const x = safeNum(p.x, 0), y = safeNum(p.y, 0), z = safeNum(p.z, 0) * zs;
+            const c = safeNum(p.c, z);
+            if (c < zMin) zMin = c;
+            if (c > zMax) zMax = c;
+            row[i] = { x, y, z, c };
+          }
+          pts[j] = row;
+        }
+      }
+      const span = Math.max(1e-4, zMax - zMin);
+      for (let j = 0; j < N; j++) {
+        for (let i = 0; i < N; i++) {
+          pts[j][i].t = (pts[j][i].c - zMin) / span;
+        }
+      }
+      return { pts, N, zMin, zMax };
+    }
+
+    function render3D(ctx, W, H, sc, params, cam, opts = {}) {
+      const res = opts.res || state.res;
+      const palKey = opts.palette || state.palette;
+      const material = opts.material || state.material;
+      const lit = LIGHTING[opts.lighting || state.lighting] || LIGHTING.gallery;
+      const theme = THEMES[state.theme];
+      const showFloor = opts.floorContour !== undefined ? opts.floorContour : state.floorContour;
+      const offsetX = opts.offsetX || 0;
+      const scaleMul = opts.scaleMul || 1.0;
+
+      const mesh = buildMesh(sc, params, res);
+      const { pts, N } = mesh;
+
+      const cy = Math.cos(cam.yaw), sy = Math.sin(cam.yaw);
+      const cp = Math.cos(cam.pitch), sp = Math.sin(cam.pitch);
+      const fov = Math.min(W, H) * 0.92 * cam.zoom * scaleMul;
+      const camDist = 9.2;
+      const centerX = W * 0.5 + offsetX;
+      const centerY = H * 0.50;
+
+      function project(x, y, z) {
+        // Rotate around Z (yaw) then tilt (pitch)
+        const rx = x * cy - y * sy;
+        const ry = x * sy + y * cy;
+        const rz = z - (sc.mode === 'grid' ? 0.55 : 0);
+        const py = ry * cp - rz * sp;
+        const pz = ry * sp + rz * cp;
+        const depth = camDist + py;
+        const persp = fov / Math.max(1.5, depth);
+        return {
+          sx: centerX + rx * persp,
+          sy: centerY - pz * persp,
+          depth,
+          vx: rx, vy: py, vz: pz
+        };
+      }
+
+      // Optional subtle 3D floor contour grid plinth
+      if (showFloor && !opts.isThumb) {
+        ctx.save();
+        ctx.strokeStyle = theme.floorLine;
+        ctx.lineWidth = 1;
+        const R = 3.0, G = 8, zF = -0.35;
+        for (let g = 0; g <= G; g++) {
+          const v = -R + (2 * R * g) / G;
+          const a = project(-R, v, zF), b = project(R, v, zF);
+          ctx.beginPath(); ctx.moveTo(a.sx, a.sy); ctx.lineTo(b.sx, b.sy); ctx.stroke();
+          const c = project(v, -R, zF), d = project(v, R, zF);
+          ctx.beginPath(); ctx.moveTo(c.sx, c.sy); ctx.lineTo(d.sx, d.sy); ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      // Project all vertices
+      const proj = new Array(N);
+      for (let j = 0; j < N; j++) {
+        const row = new Array(N);
+        for (let i = 0; i < N; i++) row[i] = project(pts[j][i].x, pts[j][i].y, pts[j][i].z);
+        proj[j] = row;
+      }
+
+      // Collect quads for back-to-front painter's sort
+      const quads = [];
+      for (let j = 0; j < N - 1; j++) {
+        for (let i = 0; i < N - 1; i++) {
+          const p0 = proj[j][i], p1 = proj[j][i + 1], p2 = proj[j + 1][i + 1], p3 = proj[j + 1][i];
+          const depth = (p0.depth + p1.depth + p2.depth + p3.depth) * 0.25;
+          const tAvg = (pts[j][i].t + pts[j][i + 1].t + pts[j + 1][i + 1].t + pts[j + 1][i].t) * 0.25;
+          quads.push({ i, j, p0, p1, p2, p3, depth, tAvg });
+        }
+      }
+      quads.sort((a, b) => b.depth - a.depth);
+
+      // Normalize light vector
+      const lLen = Math.hypot(lit.lx, lit.ly, lit.lz);
+      const lx = lit.lx / lLen, ly = lit.ly / lLen, lz = lit.lz / lLen;
+
+      ctx.lineJoin = 'round';
+      for (let qIdx = 0; qIdx < quads.length; qIdx++) {
+        const q = quads[qIdx];
+        const { p0, p1, p2, p3, tAvg } = q;
+
+        // Cross product normal in view space
+        const ux = p1.vx - p0.vx, uy = p1.vy - p0.vy, uz = p1.vz - p0.vz;
+        const vx = p3.vx - p0.vx, vy = p3.vy - p0.vy, vz = p3.vz - p0.vz;
+        let nx = uy * vz - uz * vy;
+        let ny = uz * vx - ux * vz;
+        let nz = ux * vy - uy * vx;
+        const nLen = Math.hypot(nx, ny, nz) || 1;
+        nx /= nLen; ny /= nLen; nz /= nLen;
+        // Double-sided lighting flip
+        if (ny > 0) { nx = -nx; ny = -ny; nz = -nz; }
+
+        const ndl = Math.max(0, nx * lx + (-ny) * ly + nz * lz);
+        const rim = Math.pow(1 - Math.abs(-ny), 2.4) * lit.rim;
+        // Blinn-Phong half vector toward viewer (0, -1, 0)
+        const hx = lx, hy = ly + 1, hz = lz;
+        const hLen = Math.hypot(hx, hy, hz) || 1;
+        const ndh = Math.max(0, (nx * hx + (-ny) * hy + nz * hz) / hLen);
+        const spec = Math.pow(ndh, lit.shininess) * lit.spec * 220;
+
+        const base = samplePalette(palKey, tAvg);
+        const shade = lit.ambient + ndl * lit.diffuse + rim;
+        const r = Math.min(255, Math.max(0, Math.round(base[0] * shade + spec)));
+        const g = Math.min(255, Math.max(0, Math.round(base[1] * shade + spec)));
+        const b = Math.min(255, Math.max(0, Math.round(base[2] * shade + spec)));
+
+        ctx.beginPath();
+        ctx.moveTo(p0.sx, p0.sy);
+        ctx.lineTo(p1.sx, p1.sy);
+        ctx.lineTo(p2.sx, p2.sy);
+        ctx.lineTo(p3.sx, p3.sy);
+        ctx.closePath();
+
+        if (material === 'wireframe') {
+          const alpha = Math.max(0.22, Math.min(0.95, 1.35 - q.depth / 12));
+          ctx.strokeStyle = `rgba(${r},${g},${b},${alpha.toFixed(2)})`;
+          ctx.lineWidth = opts.isThumb ? 0.8 : 1.05;
+          ctx.stroke();
+        } else if (material === 'glass') {
+          ctx.fillStyle = `rgba(${r},${g},${b},0.62)`;
+          ctx.fill();
+          ctx.strokeStyle = `rgba(${Math.min(255, r + 40)},${Math.min(255, g + 40)},${Math.min(255, b + 40)},0.34)`;
+          ctx.lineWidth = 0.65;
+          ctx.stroke();
+        } else {
+          ctx.fillStyle = `rgb(${r},${g},${b})`;
+          ctx.fill();
+          ctx.strokeStyle = `rgb(${r},${g},${b})`;
+          ctx.lineWidth = 0.55;
+          ctx.stroke();
+
+          if (material === 'topo' && !opts.isThumb) {
+            const band = Math.floor(tAvg / 0.12);
+            const t0 = pts[q.j][q.i].t, t1 = pts[q.j][q.i + 1].t, t2 = pts[q.j + 1][q.i + 1].t;
+            if (Math.floor(t0 / 0.12) !== band || Math.floor(t1 / 0.12) !== band || Math.floor(t2 / 0.12) !== band) {
+              ctx.strokeStyle = theme.topoLine;
+              ctx.lineWidth = 0.85;
+              ctx.stroke();
+            }
+          }
+        }
+      }
+    }
+
+    function resizeCanvas(cv) {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const rect = cv.getBoundingClientRect();
+      const w = Math.max(1, Math.round(rect.width * dpr));
+      const h = Math.max(1, Math.round(rect.height * dpr));
+      if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+      const ctx = cv.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      return { ctx, W: rect.width, H: rect.height };
+    }
+
+    /* =====================================================================
+       6. INTERACTIVE CAMERA DRAG / WHEEL HELPER
+       ===================================================================== */
+    function bindOrbit(cv, getCam, onDragStart, onUpdate) {
+      let dragging = false, lastX = 0, lastY = 0;
+      cv.addEventListener('pointerdown', (e) => {
+        dragging = true;
+        lastX = e.clientX; lastY = e.clientY;
+        cv.setPointerCapture(e.pointerId);
+        if (onDragStart) onDragStart();
+      });
+      cv.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        const dx = e.clientX - lastX, dy = e.clientY - lastY;
+        lastX = e.clientX; lastY = e.clientY;
+        const cam = getCam();
+        cam.yaw -= dx * 0.0085;
+        cam.pitch = Math.max(-1.35, Math.min(1.42, cam.pitch + dy * 0.0075));
+        if (onUpdate) onUpdate(cam);
+      });
+      const end = () => { dragging = false; };
+      cv.addEventListener('pointerup', end);
+      cv.addEventListener('pointercancel', end);
+      cv.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        const cam = getCam();
+        cam.zoom = Math.max(0.55, Math.min(2.1, cam.zoom * (e.deltaY > 0 ? 0.92 : 1.08)));
+        if (onUpdate) onUpdate(cam);
+      }, { passive: false });
+    }
+
+    /* =====================================================================
+       7. FILMSTRIP & GALLERY MINI 3D PREVIEWS
+       ===================================================================== */
+    const thumbCanvases = [];
+    function buildFilmstrip() {
+      const strip = document.getElementById('filmstrip');
+      strip.innerHTML = '';
+      thumbCanvases.length = 0;
+
+      SCULPTURES.forEach((sc, i) => {
+        const card = document.createElement('div');
+        card.className = 'thumb' + (i === state.idx ? ' active' : '');
+        card.onclick = () => { if (state.diptych) setDiptych(false); loadSculpture(i, true); };
+
+        const bg = document.createElement('img');
+        bg.className = 'thumb-bg';
+        bg.src = paintBackdrop(state.theme, sc);
+        bg.alt = '';
+
+        const cv = document.createElement('canvas');
+        cv.className = 'thumb-canvas';
+        cv.width = 232; cv.height = 140;
+
+        const scrim = document.createElement('div');
+        scrim.className = 'thumb-scrim';
+        const lbl = document.createElement('div');
+        lbl.className = 'thumb-label';
+        lbl.innerHTML = `<div class="thumb-num">${sc.num}</div><div class="thumb-name">${sc.name}</div>`;
+
+        card.appendChild(bg);
+        card.appendChild(cv);
+        card.appendChild(scrim);
+        card.appendChild(lbl);
+        strip.appendChild(card);
+        thumbCanvases.push({ sc, cv, bg });
+      });
+      renderAllThumbs(0);
+    }
+
+    function renderAllThumbs(spinYaw = 0) {
+      thumbCanvases.forEach((item, i) => {
+        const ctx = item.cv.getContext('2d');
+        ctx.clearRect(0, 0, item.cv.width, item.cv.height);
+        const yaw = item.sc.cam.yaw + (i === state.idx ? spinYaw : 0);
+        render3D(ctx, item.cv.width, item.cv.height, item.sc, defParams(item.sc), { yaw, pitch: 0.58, zoom: 1.05 }, {
+          res: 18, isThumb: true, material: 'velvet', scaleMul: 1.02
+        });
+      });
+    }
+
+    function buildGallery() {
+      const grid = document.getElementById('contact-grid');
+      grid.innerHTML = '';
+      SCULPTURES.forEach((sc, i) => {
+        if (state.catFilter !== 'all' && sc.cat !== state.catFilter) return;
+        const card = document.createElement('div');
+        card.className = 'contact-card';
+        card.onclick = () => {
+          document.getElementById('gallery-overlay').classList.remove('open');
+          if (state.diptych) setDiptych(false);
+          loadSculpture(i, true);
+        };
+
+        const bg = document.createElement('img');
+        bg.src = paintBackdrop(state.theme, sc);
+        const cv = document.createElement('canvas');
+        cv.width = 480; cv.height = 300;
+        const ctx = cv.getContext('2d');
+        render3D(ctx, 480, 300, sc, defParams(sc), { yaw: sc.cam.yaw, pitch: 0.58, zoom: 1.05 }, {
+          res: 22, isThumb: true, material: 'velvet', scaleMul: 1.02
+        });
+
+        const scrim = document.createElement('div');
+        scrim.className = 'contact-scrim';
+        const meta = document.createElement('div');
+        meta.className = 'contact-meta';
+        meta.innerHTML = `<div class="thumb-num">${sc.num} · ${sc.cat}</div><div class="contact-title">${sc.name}</div><div class="contact-sub">${sc.sub}</div>`;
+
+        card.appendChild(bg);
+        card.appendChild(cv);
+        card.appendChild(scrim);
+        card.appendChild(meta);
+        grid.appendChild(card);
+      });
+    }
+
+    /* =====================================================================
+       8. UI LOADERS (THEME, SCULPTURE, SLIDERS, DIPTYCH)
+       ===================================================================== */
+    function crossfadeBg(sc) {
+      const next = state.bgSlot === 'a' ? 'b' : 'a';
+      const elN = document.getElementById(`bg-${next}`);
+      const elC = document.getElementById(`bg-${state.bgSlot}`);
+      elN.src = paintBackdrop(state.theme, sc);
+      elN.classList.add('active');
+      elC.classList.remove('active');
+      state.bgSlot = next;
+    }
+
+    function applyTheme(id, silent = false) {
+      if (!THEMES[id]) return;
+      state.theme = id;
+      state.palette = THEMES[id].defaultPalette;
+      document.documentElement.setAttribute('data-theme', id);
+      writeStore('lumina-theme', id);
+      writeStore('lumina-pal', state.palette);
+
+      document.querySelectorAll('.theme-dot').forEach(d => d.classList.toggle('active', d.dataset.theme === id));
+      document.querySelectorAll('.theme-card').forEach(c => c.classList.toggle('active', c.dataset.theme === id));
+      const lbl = document.getElementById('theme-active-name');
+      if (lbl) lbl.textContent = THEMES[id].name;
+
+      document.querySelectorAll('.pal-chip').forEach(c => c.classList.toggle('active', c.dataset.pal === state.palette));
+
+      crossfadeBg(curSc());
+      buildFilmstrip();
+      if (state.diptych) updateDipBgs();
+      if (document.getElementById('gallery-overlay').classList.contains('open')) buildGallery();
+      if (!silent) toast(`Theme · ${THEMES[id].name}`);
+    }
+
+    function renderMorphSliders(containerId, sc, paramsObj, onChange) {
+      const box = document.getElementById(containerId);
+      box.innerHTML = '';
+      sc.sliders.forEach(s => {
+        const row = document.createElement('div');
+        row.className = 'slider-row';
+        row.innerHTML = `
+          <div class="slider-top"><span>${s.label}</span><span class="slider-val" id="${containerId}-${s.key}">${paramsObj[s.key]}</span></div>
+          <input type="range" min="${s.min}" max="${s.max}" step="${s.step}" value="${paramsObj[s.key]}" />`;
+        row.querySelector('input').oninput = (e) => {
+          const val = parseFloat(e.target.value);
+          paramsObj[s.key] = val;
+          row.querySelector(`#${containerId}-${s.key}`).textContent = val;
+          if (onChange) onChange();
+        };
+        box.appendChild(row);
+      });
+    }
+
+    function loadSculpture(index, resetCam = true) {
+      state.idx = (index + SCULPTURES.length) % SCULPTURES.length;
+      const sc = curSc();
+      state.params = defParams(sc);
+      if (resetCam) state.cam = { ...sc.cam };
+
+      document.getElementById('hero-idx').textContent = `${sc.num} / 14`;
+      document.getElementById('hero-cat').textContent = sc.cat;
+      document.getElementById('hero-title').textContent = sc.name;
+      document.getElementById('hero-sub').textContent = sc.sub;
+
+      renderMorphSliders('morph-sliders', sc, state.params);
+
+      // Story & Apps
+      document.getElementById('story-text').textContent = sc.story;
+      document.getElementById('app-list').innerHTML = sc.apps.map(a => `
+        <div class="app-card">
+          <div class="app-icon">${a[0]}</div>
+          <div><div class="app-title">${a[1]}</div><div class="app-desc">${a[2]}</div></div>
+        </div>`).join('');
+
+      // Formula (pure HTML/Unicode)
+      document.getElementById('formula-domain').textContent = sc.domain;
+      document.getElementById('formula-box').innerHTML = sc.formula;
+      document.getElementById('formula-glossary').innerHTML = sc.glossary.map(g => `
+        <div class="glossary-row"><span class="g-sym">${g[0]}</span><span class="g-desc">${g[1]}</span></div>`).join('');
+      document.getElementById('formula-insight').textContent = `Key insight: ${sc.insight}`;
+
+      // Highlight filmstrip
+      document.querySelectorAll('.thumb').forEach((t, i) => {
+        t.classList.toggle('active', i === state.idx);
+        if (i === state.idx) t.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      });
+
+      crossfadeBg(sc);
+      if (state.tour) state.tourStart = performance.now();
+    }
+
+    function updateDipBgs() {
+      document.getElementById('dip-bg-a').src = paintBackdrop(state.theme, SCULPTURES[state.dipA]);
+      document.getElementById('dip-bg-b').src = paintBackdrop(state.theme, SCULPTURES[state.dipB]);
+    }
+
+    function setDiptych(on) {
+      state.diptych = on;
+      document.getElementById('stage-diptych').classList.toggle('active', on);
+      document.getElementById('btn-diptych').classList.toggle('active', on);
+      if (on) {
+        updateDipBgs();
+        renderMorphSliders('dip-sliders-a', SCULPTURES[state.dipA], state.dipParamsA);
+        renderMorphSliders('dip-sliders-b', SCULPTURES[state.dipB], state.dipParamsB);
+      }
+    }
+
+    function toggleTour() {
+      state.tour = !state.tour;
+      const b = document.getElementById('st-tour');
+      b.classList.toggle('active', state.tour);
+      b.textContent = state.tour ? '❚❚ Pause' : '▶ Tour';
+      if (state.tour) {
+        state.tourStart = performance.now();
+        state.orbit = true;
+        document.getElementById('st-orbit').classList.add('active');
+        toast('Auto-Tour Started');
+      } else {
+        document.getElementById('tour-progress').style.width = '0%';
+      }
+    }
+
+    function toggleZen() {
+      state.zen = !state.zen;
+      document.body.classList.toggle('zen', state.zen);
+    }
+
+    function exportPNG() {
+      const sc = curSc();
+      const out = document.createElement('canvas');
+      out.width = 1600; out.height = 1000;
+      const ctx = out.getContext('2d');
+
+      const bgImg = new Image();
+      bgImg.onload = () => {
+        ctx.drawImage(bgImg, 0, 0, 1600, 1000);
+        render3D(ctx, 1600, 1000, sc, state.params, state.cam, { res: 46, scaleMul: 1.05 });
+
+        const t = THEMES[state.theme];
+        ctx.fillStyle = t.isLight ? 'rgba(255,255,255,0.82)' : 'rgba(10,14,22,0.80)';
+        ctx.fillRect(48, 860, 540, 96);
+        ctx.strokeStyle = t.accent;
+        ctx.lineWidth = 2;
+        ctx.strokeRect(48, 860, 540, 96);
+
+        ctx.fillStyle = t.isLight ? '#1e2433' : '#f3f0ea';
+        ctx.font = "600 34px Georgia, serif";
+        ctx.fillText(sc.name, 74, 908);
+        ctx.fillStyle = t.accent;
+        ctx.font = "600 16px sans-serif";
+        ctx.fillText(`Lumina Forms · ${sc.num} / 14 · curated by Amy Ashish`, 74, 938);
+
+        const a = document.createElement('a');
+        a.download = `lumina-forms-${sc.id}-amy-ashish.png`;
+        a.href = out.toDataURL('image/png');
+        a.click();
+        toast(`Saved ${sc.name} PNG`);
+      };
+      bgImg.src = paintBackdrop(state.theme, sc);
+    }
+
+    /* =====================================================================
+       9. PARTICLES & 60 FPS MAIN ANIMATION LOOP
+       ===================================================================== */
+    const pCanvas = document.getElementById('particle-canvas');
+    const pCtx = pCanvas.getContext('2d');
+    const motes = Array.from({ length: 40 }, () => ({
+      x: Math.random(), y: Math.random(),
+      r: 1.2 + Math.random() * 2.2,
+      vx: (Math.random() - 0.5) * 0.00024,
+      vy: -0.00018 - Math.random() * 0.0003,
+      a: 0.25 + Math.random() * 0.45
+    }));
+
+    let targetPX = 0, targetPY = 0, curPX = 0, curPY = 0;
+    window.addEventListener('pointermove', (e) => {
+      targetPX = ((e.clientX / Math.max(1, window.innerWidth)) - 0.5) * -28;
+      targetPY = ((e.clientY / Math.max(1, window.innerHeight)) - 0.5) * -22;
+    });
+
+    const mainCanvas = document.getElementById('main-canvas');
+    const dipCanvasA = document.getElementById('dip-canvas-a');
+    const dipCanvasB = document.getElementById('dip-canvas-b');
+    let thumbSpin = 0, frameCount = 0;
+
+    function animate(ts) {
+      frameCount++;
+
+      // Smooth backdrop parallax
+      curPX += (targetPX - curPX) * 0.07;
+      curPY += (targetPY - curPY) * 0.07;
+      document.getElementById('backdrop-parallax').style.transform = `translate3d(${curPX.toFixed(1)}px,${curPY.toFixed(1)}px,0)`;
+
+      // Ambient particles
+      if (state.particles) {
+        const { ctx, W, H } = resizeCanvas(pCanvas);
+        ctx.clearRect(0, 0, W, H);
+        const rgb = THEMES[state.theme].particleRGB;
+        for (const m of motes) {
+          m.x += m.vx; m.y += m.vy;
+          if (m.y < -0.02) { m.y = 1.02; m.x = Math.random(); }
+          if (m.x < -0.02) m.x = 1.02;
+          if (m.x > 1.02) m.x = -0.02;
+          ctx.fillStyle = `rgba(${rgb},${m.a.toFixed(2)})`;
+          ctx.beginPath(); ctx.arc(m.x * W, m.y * H, m.r, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+
+      // Auto-Orbit rotation
+      if (state.orbit) {
+        state.cam.yaw += 0.0052;
+        if (state.diptych) {
+          state.camDipA.yaw += 0.005;
+          if (!state.dipSync) state.camDipB.yaw += 0.005;
+        }
+      }
+
+      // Breathing pulse
+      if (state.pulse) {
+        state.pulseT += 0.03;
+        const sc = curSc();
+        const s0 = sc.sliders[0];
+        if (s0) {
+          state.params[s0.key] = Number((s0.min + (s0.max - s0.min) * (0.5 + 0.35 * Math.sin(state.pulseT))).toFixed(2));
+          const lbl = document.getElementById(`morph-sliders-${s0.key}`);
+          if (lbl) lbl.textContent = state.params[s0.key];
+        }
+      }
+
+      // Render active 3D stage
+      if (!state.diptych) {
+        const { ctx, W, H } = resizeCanvas(mainCanvas);
+        ctx.clearRect(0, 0, W, H);
+        const offsetX = (window.innerWidth > 960 && !state.zen && !document.getElementById('plaque-wrap').classList.contains('collapsed')) ? -160 : 0;
+        render3D(ctx, W, H, curSc(), state.params, state.cam, { offsetX });
+      } else {
+        const a = resizeCanvas(dipCanvasA);
+        a.ctx.clearRect(0, 0, a.W, a.H);
+        render3D(a.ctx, a.W, a.H, SCULPTURES[state.dipA], state.dipParamsA, state.camDipA, { scaleMul: 0.92 });
+        const b = resizeCanvas(dipCanvasB);
+        b.ctx.clearRect(0, 0, b.W, b.H);
+        render3D(b.ctx, b.W, b.H, SCULPTURES[state.dipB], state.dipParamsB, state.dipSync ? state.camDipA : state.camDipB, { scaleMul: 0.92 });
+      }
+
+      // Subtle active thumbnail rotation
+      if (state.spinThumb && frameCount % 3 === 0 && thumbCanvases[state.idx]) {
+        thumbSpin += 0.04;
+        const item = thumbCanvases[state.idx];
+        const ctx = item.cv.getContext('2d');
+        ctx.clearRect(0, 0, item.cv.width, item.cv.height);
+        render3D(ctx, item.cv.width, item.cv.height, item.sc, defParams(item.sc), { yaw: item.sc.cam.yaw + thumbSpin, pitch: 0.58, zoom: 1.05 }, {
+          res: 18, isThumb: true, material: 'velvet', scaleMul: 1.02
+        });
+      }
+
+      // Auto-Tour timer
+      if (state.tour && !state.diptych) {
+        const elapsed = ts - state.tourStart;
+        document.getElementById('tour-progress').style.width = `${Math.min(100, (elapsed / state.tourMs) * 100)}%`;
+        if (elapsed >= state.tourMs) {
+          state.tourStart = ts;
+          loadSculpture(state.idx + 1, true);
+        }
+      }
+
+      requestAnimationFrame(animate);
+    }
+
+    /* =====================================================================
+       10. BOOTSTRAP & EVENT WIRING
+       ===================================================================== */
+    document.addEventListener('DOMContentLoaded', () => {
+      // Build top-bar theme swatches + Studio theme grid
+      const strip = document.getElementById('theme-strip');
+      const grid = document.getElementById('theme-grid');
+      THEME_ORDER.forEach((k, i) => {
+        const t = THEMES[k];
+        if (i === 5) {
+          const sep = document.createElement('span');
+          sep.className = 'theme-sep';
+          strip.appendChild(sep);
+        }
+        const dot = document.createElement('button');
+        dot.className = 'theme-dot';
+        dot.dataset.theme = k;
+        dot.title = `${t.name} (${t.mode})`;
+        dot.style.background = t.swatch;
+        dot.onclick = () => applyTheme(k);
+        strip.appendChild(dot);
+
+        const card = document.createElement('button');
+        card.className = 'theme-card';
+        card.dataset.theme = k;
+        card.innerHTML = `<div class="theme-card-bar" style="background:${t.swatch}"></div><div class="theme-card-name">${t.name}</div><div class="theme-card-mode">${t.mode}</div>`;
+        card.onclick = () => applyTheme(k);
+        grid.appendChild(card);
+      });
+      const activeName = document.createElement('span');
+      activeName.className = 'theme-active-name';
+      activeName.id = 'theme-active-name';
+      strip.appendChild(activeName);
+
+      // Build 8 sculpture palette swatches
+      const palGrid = document.getElementById('pal-grid');
+      Object.entries(PALETTES).forEach(([k, p]) => {
+        const b = document.createElement('button');
+        b.className = 'pal-chip';
+        b.dataset.pal = k;
+        b.title = p.name;
+        const stops = p.stops.map((c, idx) => `rgb(${c[0]},${c[1]},${c[2]}) ${Math.round((idx / (p.stops.length - 1)) * 100)}%`).join(', ');
+        b.style.background = `linear-gradient(135deg, ${stops})`;
+        b.onclick = () => {
+          state.palette = k;
+          writeStore('lumina-pal', k);
+          palGrid.querySelectorAll('.pal-chip').forEach(x => x.classList.toggle('active', x.dataset.pal === k));
+          renderAllThumbs(0);
+          toast(`Palette · ${p.name}`);
+        };
+        palGrid.appendChild(b);
+      });
+
+      // Diptych selectors
+      const optsHTML = SCULPTURES.map((s, i) => `<option value="${i}">${s.num} · ${s.name}</option>`).join('');
+      const selA = document.getElementById('dip-sel-a'), selB = document.getElementById('dip-sel-b');
+      selA.innerHTML = optsHTML; selB.innerHTML = optsHTML;
+      selA.value = state.dipA; selB.value = state.dipB;
+      selA.onchange = () => {
+        state.dipA = parseInt(selA.value, 10);
+        state.dipParamsA = defParams(SCULPTURES[state.dipA]);
+        renderMorphSliders('dip-sliders-a', SCULPTURES[state.dipA], state.dipParamsA);
+        updateDipBgs();
+      };
+      selB.onchange = () => {
+        state.dipB = parseInt(selB.value, 10);
+        state.dipParamsB = defParams(SCULPTURES[state.dipB]);
+        renderMorphSliders('dip-sliders-b', SCULPTURES[state.dipB], state.dipParamsB);
+        updateDipBgs();
+      };
+
+      // Bind orbit interactions
+      bindOrbit(mainCanvas, () => state.cam, () => {
+        state.orbit = false;
+        document.getElementById('st-orbit').classList.remove('active');
+      });
+      bindOrbit(dipCanvasA, () => state.camDipA, () => { state.orbit = false; document.getElementById('st-orbit').classList.remove('active'); });
+      bindOrbit(dipCanvasB, () => state.dipSync ? state.camDipA : state.camDipB, () => { state.orbit = false; document.getElementById('st-orbit').classList.remove('active'); });
+
+      // Stage buttons
+      document.getElementById('st-prev').onclick = () => loadSculpture(state.idx - 1, true);
+      document.getElementById('st-next').onclick = () => loadSculpture(state.idx + 1, true);
+      document.getElementById('fs-prev').onclick = () => loadSculpture(state.idx - 1, true);
+      document.getElementById('fs-next').onclick = () => loadSculpture(state.idx + 1, true);
+      document.getElementById('st-tour').onclick = toggleTour;
+      document.getElementById('st-orbit').onclick = (e) => { state.orbit = !state.orbit; e.target.classList.toggle('active', state.orbit); };
+      document.getElementById('st-pulse').onclick = (e) => { state.pulse = !state.pulse; e.target.classList.toggle('active', state.pulse); };
+      document.getElementById('st-reset').onclick = () => { state.cam = { ...curSc().cam }; toast('Camera Reset'); };
+      document.getElementById('st-zoom-in').onclick = () => { state.cam.zoom = Math.min(2.1, state.cam.zoom * 1.15); };
+      document.getElementById('st-zoom-out').onclick = () => { state.cam.zoom = Math.max(0.55, state.cam.zoom * 0.87); };
+      document.getElementById('st-surprise').onclick = () => {
+        const palKeys = Object.keys(PALETTES);
+        state.palette = palKeys[Math.floor(Math.random() * palKeys.length)];
+        palGrid.querySelectorAll('.pal-chip').forEach(x => x.classList.toggle('active', x.dataset.pal === state.palette));
+        loadSculpture(Math.floor(Math.random() * SCULPTURES.length), true);
+        state.cam.yaw = Math.random() * Math.PI * 2;
+        renderAllThumbs(0);
+        toast(`Surprise · ${curSc().name}`);
+      };
+
+      // Top bar buttons
+      document.getElementById('btn-gallery').onclick = () => { buildGallery(); document.getElementById('gallery-overlay').classList.add('open'); };
+      document.getElementById('btn-close-gallery').onclick = () => document.getElementById('gallery-overlay').classList.remove('open');
+      document.getElementById('btn-diptych').onclick = () => setDiptych(!state.diptych);
+      document.getElementById('dip-close').onclick = () => setDiptych(false);
+      document.getElementById('dip-sync').onclick = (e) => { state.dipSync = !state.dipSync; e.target.classList.toggle('active', state.dipSync); };
+      document.getElementById('btn-zen').onclick = toggleZen;
+      document.getElementById('zen-exit').onclick = toggleZen;
+      document.getElementById('btn-png').onclick = exportPNG;
+
+      // Plaque collapse & tabs
+      document.getElementById('plaque-toggle').onclick = () => {
+        const w = document.getElementById('plaque-wrap');
+        const c = w.classList.toggle('collapsed');
+        document.getElementById('plaque-toggle').textContent = c ? '‹' : '›';
+      };
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        b.onclick = () => {
+          document.querySelectorAll('.tab-btn').forEach(x => x.classList.remove('active'));
+          document.querySelectorAll('.tab-pane').forEach(x => x.classList.remove('active'));
+          b.classList.add('active');
+          document.getElementById(`tab-${b.dataset.tab}`).classList.add('active');
+        };
+      });
+
+      // Reset params button
+      document.getElementById('btn-reset-params').onclick = () => {
+        state.params = defParams(curSc());
+        renderMorphSliders('morph-sliders', curSc(), state.params);
+        toast('Parameters Reset');
+      };
+
+      // Material, Lighting, Quality segments
+      document.querySelectorAll('#mat-seg .seg-btn').forEach(b => {
+        b.onclick = () => {
+          document.querySelectorAll('#mat-seg .seg-btn').forEach(x => x.classList.remove('active'));
+          b.classList.add('active');
+          state.material = b.dataset.mat;
+          writeStore('lumina-mat', state.material);
+        };
+      });
+      document.querySelectorAll('#lit-seg .seg-btn').forEach(b => {
+        b.onclick = () => {
+          document.querySelectorAll('#lit-seg .seg-btn').forEach(x => x.classList.remove('active'));
+          b.classList.add('active');
+          state.lighting = b.dataset.lit;
+        };
+      });
+      document.querySelectorAll('#qual-seg .seg-btn').forEach(b => {
+        b.onclick = () => {
+          document.querySelectorAll('#qual-seg .seg-btn').forEach(x => x.classList.remove('active'));
+          b.classList.add('active');
+          state.res = parseInt(b.dataset.res, 10);
+        };
+      });
+
+      // Toggles & atmosphere sliders
+      document.getElementById('tgl-floor').onclick = (e) => { state.floorContour = !state.floorContour; e.target.classList.toggle('active', state.floorContour); };
+      document.getElementById('tgl-spin-thumb').onclick = (e) => { state.spinThumb = !state.spinThumb; e.target.classList.toggle('active', state.spinThumb); };
+      document.getElementById('tgl-particles').onclick = (e) => {
+        state.particles = !state.particles;
+        e.target.classList.toggle('active', state.particles);
+        pCanvas.classList.toggle('hidden', !state.particles);
+      };
+      document.getElementById('sl-vivid').oninput = (e) => {
+        const v = parseFloat(e.target.value);
+        document.documentElement.style.setProperty('--bg-opacity', v);
+        document.getElementById('val-vivid').textContent = `${Math.round(v * 100)}%`;
+      };
+      document.getElementById('sl-blur').oninput = (e) => {
+        const v = parseFloat(e.target.value);
+        document.documentElement.style.setProperty('--bg-blur', `${v}px`);
+        document.getElementById('val-blur').textContent = `${v}px`;
+      };
+      document.getElementById('sl-tour').oninput = (e) => {
+        const v = parseFloat(e.target.value);
+        state.tourMs = v * 1000;
+        document.getElementById('val-tour').textContent = `${v.toFixed(1)}s`;
+      };
+
+      // Gallery filters
+      document.querySelectorAll('#cat-chips .cat-chip').forEach(c => {
+        c.onclick = () => {
+          document.querySelectorAll('#cat-chips .cat-chip').forEach(x => x.classList.remove('active'));
+          c.classList.add('active');
+          state.catFilter = c.dataset.cat;
+          buildGallery();
+        };
+      });
+
+      // Keyboard shortcuts
+      window.addEventListener('keydown', (e) => {
+        if (['INPUT', 'SELECT'].includes(e.target.tagName)) return;
+        const k = e.key.toLowerCase();
+        if (e.key === 'ArrowLeft') loadSculpture(state.idx - 1, true);
+        else if (e.key === 'ArrowRight') loadSculpture(state.idx + 1, true);
+        else if (e.key === ' ') { e.preventDefault(); toggleTour(); }
+        else if (k === 't') applyTheme(THEME_ORDER[(THEME_ORDER.indexOf(state.theme) + 1) % THEME_ORDER.length]);
+        else if (k === 'd') setDiptych(!state.diptych);
+        else if (k === 'g') {
+          const ov = document.getElementById('gallery-overlay');
+          if (ov.classList.contains('open')) ov.classList.remove('open');
+          else { buildGallery(); ov.classList.add('open'); }
+        } else if (k === 'z') toggleZen();
+        else if (k === 'r') { state.cam = { ...curSc().cam }; toast('Camera Reset'); }
+        else if (e.key === 'Escape') {
+          document.getElementById('gallery-overlay').classList.remove('open');
+          if (state.zen) toggleZen();
+        }
+      });
+
+      // Initial render: Pearl Light + Aurora Ring + live rotating 3D + all 14 thumbnails
+      applyTheme(state.theme, true);
+      loadSculpture(0, true);
+      requestAnimationFrame(animate);
+    });
+  })();
+  </script>
+</body>
+</html>
