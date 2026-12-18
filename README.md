@@ -1,4 +1,3 @@
-# Lumina-Forms
 # Lumina Forms — Sculptural 3D Exhibition
 
 An interactive, single-file 3D gallery curated and built by **Amy Ashish** that transforms mathematical surfaces into sculptural visual art—running at 60 FPS with zero external dependencies.
