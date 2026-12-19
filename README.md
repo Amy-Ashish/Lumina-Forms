@@ -1,25 +1,38 @@
 # Lumina Forms — Sculptural 3D Exhibition
 
-An interactive, single-file 3D gallery curated and built by **Amy Ashish** that transforms mathematical surfaces into sculptural visual art—running at 60 FPS with zero external dependencies.
+### An Interactive Exploration of Mathematical Surfaces and Geometry
+
+**Lumina Forms** is an interactive 3D mathematical visualisation project developed as a mini-project alongside my MSc Statistics with Data Science coursework.
 
 **Live Demo:** https://amy-ashish.github.io/Lumina-Forms/
 
-## Highlights
-- **14 Sculptural 3D Forms:** Explore Aurora Ring, Twin Spiral Galaxy, Lotus Blossom, Crescent Eclipse, Crown Wave, Caldera & Spire, Ribbon Torus, Dragon Spine Ridge, Butterfly Saddle, Starburst Constellation, Meteor Flare, Terraced Ziggurat, Twin Peaks Arch, and Jellyfish Bell.
-- **Custom Canvas 2D 3D Engine:** Smooth drag-to-rotate, wheel zoom, auto-orbit, Blinn-Phong shading, and camera preservation—100% offline with no external libraries or CDNs.
-- **Live Parameter Morphing:** Adjust 3 sliders per form in real time to watch geometry and curvature evolve immediately.
-- **7 Exhibition Themes & 8 Finish Palettes:** Switch between light and dark themes (starting on Pearl Light) and independent color finishes.
-- **Materials & Studio Lighting:** Toggle Velvet, Glass, Wireframe, and Topographic surfaces, 4 lighting presets, and an optional contour floor projection.
-- **Exhibition Modes:** Side-by-side **Diptych** comparison, **Gallery Contact Sheet** with live mini 3D previews, distraction-free **Zen Mode**, and **1600×1000 PNG Snapshot** export.
+Inspired by my study of **Multivariate Analysis and Bivariate Distributions**, this project explores how mathematical equations and parametric surfaces can be transformed into interactive visual experiences.
 
-## How to Run Locally
-1. Download `index.html`.
-2. Double-click to open it in any modern browser—no server, build step, or internet connection required.
+The idea is to make abstract mathematical concepts more intuitive through visual exploration, allowing users to rotate, modify and compare different mathematical surfaces in real time.
 
-## Tech Stack
-- Pure HTML5, CSS3, and Vanilla JavaScript
-- Custom HTML5 Canvas 2D surface projection and shading engine
-- Procedural backdrop scenes painted natively via Canvas
+### Project Highlights
 
+- 14 interactive 3D mathematical forms.
+- Real-time parameter adjustments and surface transformations.
+- Topographic visualisation and contour projections.
+- Multiple themes, materials and lighting configurations.
+- Side-by-side surface comparisons.
+- Gallery views and high-resolution PNG exports.
+- Offline functionality through a single, zero-dependency HTML file.
+
+### Technology
+
+HTML5 | JavaScript | Canvas 2D | Custom 3D Rendering Engine
+
+### Explore the Project
+
+- **Live Demo:** https://amy-ashish.github.io/Lumina-Forms/
+- **Source Code:** https://github.com/Amy-Ashish/Lumina-Forms
+
+### Future Direction
+
+This project is an initial step towards developing interactive visual learning resources for statistical concepts, particularly bivariate distributions and other core B.Sc. Statistics topics.
+
+*Built as a learning initiative exploring the intersection of statistics, mathematics and interactive visualisation.*
 ## Built By
 **Amy Ashish**
