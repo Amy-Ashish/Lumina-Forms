@@ -2,7 +2,7 @@
 
 An interactive, single-file 3D gallery curated and built by **Amy Ashish** that transforms mathematical surfaces into sculptural visual art—running at 60 FPS with zero external dependencies.
 
-**Live Demo:** https://YOUR-USERNAME.github.io/lumina-forms/
+**Live Demo:** [https://amy-ashish.github.io/Lumina-Forms/](https://amy-ashish.github.io/Lumina-Forms/)
 
 ## Highlights
 - **14 Sculptural 3D Forms:** Explore Aurora Ring, Twin Spiral Galaxy, Lotus Blossom, Crescent Eclipse, Crown Wave, Caldera & Spire, Ribbon Torus, Dragon Spine Ridge, Butterfly Saddle, Starburst Constellation, Meteor Flare, Terraced Ziggurat, Twin Peaks Arch, and Jellyfish Bell.
